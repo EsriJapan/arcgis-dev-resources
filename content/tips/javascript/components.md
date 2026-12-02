@@ -37,7 +37,7 @@ ArcGIS Maps SDK for JavaScript コンポーネントは、最小限のコード�
 
 
 ## コーディング コンポーネント
-[`@arcgis/coding-components`](https://developers.arcgis.com/javascript/latest/references/coding-components/) パッケージには、[`Arcade エディター コンポーネント`](https://developers.arcgis.com/javascript/latest/references/coding-components/components/arcgis-arcade-editor/)が含まれています。このコンポーネントを使用すると、エンド ユーザーはレンダラー、ポップアップ、ラベルのために新しいデータ値を動的に作成するための Arcade 式を作成できます。ユーザーは、Map Viewer や [`Arcade プレイグラウンド`](https://developers.arcgis.com/arcade/playground/)での編集と同じ体験を得ることができます。
+[`@arcgis/coding-components`](https://developers.arcgis.com/javascript/latest/references/coding-components/) パッケージには、[`Arcade エディター コンポーネント`](https://developers.arcgis.com/javascript/latest/references/coding-components/components/arcgis-arcade-editor/)が含まれています。このコンポーネントを使用すると、エンド ユーザーはレンダラー、ポップアップ、ラベルで使用する新しいデータ値を動的に生成するための Arcade 式を作成できます。ユーザーは、Map Viewer や [`Arcade プレイグラウンド`](https://developers.arcgis.com/arcade/playground/)での編集と同じ体験を得ることができます。
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/components/coding-components.png">
 
 

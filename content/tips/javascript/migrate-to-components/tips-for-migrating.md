@@ -7,7 +7,6 @@ aliases = ["/tips-for-migrating/"]
 
 出典：ArcGIS Maps SDK for JavaScript - [Migrate to components](https://developers.arcgis.com/javascript/latest/migrating-to-components/)
 
-## 移行のヒント
 {{< callout type="warning">}}
 
 既存のウィジェット ベースのアプリケーションを移行する場合、バージョン 5.0 以降ではウィジェットは非推奨となっており、将来のリリースで削除される予定です。詳細なスケジュールについては、[移行計画：ウィジェットからコンポーネントへ](../transition-plan/)を参照してください。
@@ -16,7 +15,7 @@ aliases = ["/tips-for-migrating/"]
 
 バージョン 4.30 で [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/documentation/glossary/arcgis-maps-sdk-for-javascript/) に Web コンポーネントが追加されました。これらのコンポーネントは[カスタム HTML 要素](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)として構築されているため、最新のブラウザーで標準的に使用でき、特定のフレームワークに依存しません。SDK では、コンポーネントによって API の定型コードの大部分をカプセル化することで、一般的なコーディング パターンを簡素化します。
 
-アプリケーションは、[Map](https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-map/) コンポーネントや [Scene](https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-scene/) コンポーネントといったコンポーネント（カスタム HTML 要素）を使って宣言的に定義できるようになりました。これにより、ビューやコンテナーの設定、モジュールのインポート作業が軽減されます。
+アプリケーションは、[Map](https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-map/) コンポーネントや [Scene](https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-scene/) コンポーネントといったコンポーネント（カスタム HTML 要素）を使って宣言的に定義できるようになりました。これにより、ビューやコンテナーの設定、モジュールをインポートしたりする必要性が低減されます。
 
 {{< callout type="info">}}
 
@@ -41,7 +40,7 @@ AI コーディング アシスタントを使って移行する場合は、ま�
 {{< /callout >}}
 
 
-## Getting started
+## はじめに
 Web コンポーネントが初めての方、またはこのトピックのブラッシュ アップが必要な方には、役立つさまざまなリソースがあります。
 
 - すぐにコーディングを始めたい場合は、コンポーネントの[チュートリアル](https://developers.arcgis.com/javascript/latest/tutorials/)や [GitHub 上のコード サンプル](https://github.com/Esri/jsapi-resources/tree/main)を参照してください。
@@ -127,7 +126,7 @@ slot および `reference-element` を使用したコンポーネントの関連
 
 [Map](https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-map/) コンポーネントがロードされた後に実行される機能を実装するには、HTML 要素をクエリで取得し、その要素のオブジェクトを使用してイベント リスナーを設定したり、プロパティを取得または設定したり、コンポーネントに直接メソッドを実装したりします。
 
-以下のスニペットでは、いくつかのプロパティを設定し、ビューの準備が整うのを待ってからマップの `itemId` をコンソールに出力しています。このシンプルな例では、モジュールのインポートは不要です。
+以下のスニペットでは、いくつかのプロパティを設定し、ビューの準備が整うのを待ってからマップの `itemId` をコンソールに出力しています。追加機能が必要な場合でも、コア API モジュールを動的にインポートできます。
 
 ```html {filename="index.html"}
 <arcgis-map item-id="05e015c5f0314db9a487a9b46cb37eca"></arcgis-map>
