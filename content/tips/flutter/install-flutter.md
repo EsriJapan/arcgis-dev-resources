@@ -54,7 +54,7 @@ ArcGIS Maps SDK for Flutter は、Flutter のパッケージ リポジトリー�
 	このコマンドを実行すると、ArcGIS Maps のコア機能のバイナリー配布が Flutter プロジェクトにダウンロードされ、セットアップされます。ソース管理にチェックする場合は、`.gitignore` ファイルに `arcgis_maps_core` を追加することをお勧めします。
 
 	{{<callout type = "info">}}
-	Windows では、このコマンドの実行にシンボリックリンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+	Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
 	{{</callout>}}
 
 この API を使用するには、以下の import 文を dart コード（.dart）ファイルに追加します。

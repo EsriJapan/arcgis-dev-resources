@@ -65,7 +65,7 @@ Android Studio の最新リリースである Meerkat 2024.3.1 以降を使用�
 
 ## 認証の設定
 
-このチュートリアルで使用するセキュアな ArcGIS ロケーション サービスにアクセスするには、ArcGIS Location Platform または ArcGIS Online アカウントを使用して、API キー認証を実装する必要があります。
+このチュートリアルで使用するセキュアな ArcGIS ロケーション サービスにアクセスするには、ArcGIS Location Platform または ArcGIS Online アカウントを使用して、API キー認証またはユーザー認証を実装する必要があります。
 
 {{<tabs>}}
     {{<tab name = "API キー認証">}}
@@ -210,7 +210,7 @@ ArcGIS Maps SDK for Flutter を使用する際、データの変更に応じて 
     ```
 
     {{<callout type = "info">}}
-Windows では、このコマンドの実行にシンボリックリンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
 	{{</callout>}}
 5. **main.dart** に戻ります。
 6. `arcgis_maps` パッケージをインポートします。
@@ -252,7 +252,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
    1. 以下のコマンドを実行して、プロジェクト内のデフォルトの Xcode ワークスペースを開きます。
 
-    	    ```powrshell
+    	    ```powershell
     	    open ios/Runner.xcworkspace
     	    ```  
 
@@ -556,7 +556,11 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
     ```csharp {filename = "main.dart"}
     void onMapViewReady() {
 
-        final map = ArcGISMap.withBasemapStyle(BasemapStyle.arcGISTopographic);
+        final basemapStyleParams = BasemapStyleParameters();
+        basemapStyleParams.specificLanguage = "ja"; //ベースマップの言語を日本語に設定
+
+        final basemap = Basemap.withStyle(BasemapStyle.arcGISTopographic, parameters: basemapStyleParams); //ベースマップに設定を適用
+        final map = ArcGISMap.withBasemap(basemap); //設定したベースマップでマップを生成
 
         //追加開始
         _mapViewController.arcGISMap = map;
@@ -617,7 +621,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
     {{< callout >}}
 
-    **ベスト プラクティス**: このチュートリアルでは便宜上、アクセス トークンをコードに直接格納しています。アクセス トークンをソース コードに格納することはベスト プラクティスではありません。
+    **ベスト プラクティス**:このチュートリアルでは、便宜上、アクセストークンをコード内に直接格納しています。本番環境では、認証情報をソースコード内に直接格納しないでください。
 
     {{</callout >}}
     {{</tab>}}
@@ -680,7 +684,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
         }
         ```
     {{< callout >}}
-    **ベスト プラクティス**: このチュートリアルでは便宜上、アクセス トークンをコードに直接格納しています。アクセス トークンをソース コードに格納することはベスト プラクティスではありません。
+    **ベスト プラクティス**:このチュートリアルでは、便宜上、OAuth の認証情報をコード内に直接記述しています。本番環境では、認証情報をソース コード内に直接記述しないでください。
     {{</callout >}}
     3. Android のみ、ユーザー認証にはシステム ブラウザーが必要です。プロジェクトの Android マニフェストに、以下のアクティビティーを追加してください。
         ```xml {filename = "android/app/src/main/AndroidManifest.xml"}
@@ -724,7 +728,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
 
     {{<callout type = "info">}}
-Windows では、このコマンドの実行にシンボリックリンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
 	{{</callout>}}
 
 3. Android エミュレーター、iOS シミュレーター、または物理的なデバイスが設定され、実行されていることを確認します。
