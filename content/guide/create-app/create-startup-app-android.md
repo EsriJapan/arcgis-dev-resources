@@ -342,7 +342,9 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     import androidx.compose.ui.Modifier
     import androidx.compose.ui.res.stringResource
     import com.arcgismaps.mapping.ArcGISMap
+    import com.arcgismaps.mapping.Basemap
     import com.arcgismaps.mapping.BasemapStyle
+    import com.arcgismaps.mapping.BasemapStyleParameters
     import com.arcgismaps.mapping.Viewpoint
     import com.arcgismaps.toolkit.geoviewcompose.MapView
     import com.example.app.R
@@ -358,7 +360,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     // 追加終了
     ```
 
-5. [`BasemapStyle.ArcGISTopographic`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-basemap-style/-arc-g-i-s-topographic/index.html) を使用して [`ArcGISMap`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-arc-g-i-s-map/index.html) を作成し、マップ上で `apply {}` を呼び出します。この関数は [`ArcGISMap`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-arc-g-i-s-map/index.html) を返します。
+5. [BasemapStyleParameters](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-basemap-style-parameters/index.html?query=class%20BasemapStyleParameters) を作成し、specificLanguage に日本語の言語コード "ja" を設定します。このパラメーターと[`BasemapStyle.ArcGISTopographic`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-basemap-style/-arc-g-i-s-topographic/index.html) を使用して Basemap を作成し、それを使って [`ArcGISMap`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-arc-g-i-s-map/index.html) を作成します。`apply {}` を呼び出し、 [`ArcGISMap`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-arc-g-i-s-map/index.html) を返します。
 
     `apply {}` の詳細については Kotlin の [Scope functions](https://kotlinlang.org/docs/scope-functions.html) を参照してください。
 
@@ -366,6 +368,14 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     fun createMap(): ArcGISMap {
 
         // 追加開始
+        // ベースマップのラベルを日本語で表示するためのパラメーター
+        val basemapStyleParameters = BasemapStyleParameters().apply {
+            specificLanguage = "ja"
+        }
+
+        // 地形図スタイルと言語パラメーターからベースマップを作成
+        val basemap = Basemap(BasemapStyle.ArcGISTopographic, basemapStyleParameters)
+
         return ArcGISMap(BasemapStyle.ArcGISTopographic).apply {
 
         }
@@ -375,7 +385,6 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     ```
 
 6. `apply` ブロックで、x (経度) と y (緯度) の座標と縮尺を持つ [`Viewpoint`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-viewpoint/index.html) を作成します。この Viewpoint を [`ArcGISMap`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping/-arc-g-i-s-map/index.html) の `initialViewpoint` プロパティに割り当てます。  
-また、ベースマップのデフォルトのラベル表示は英語のため、日本語に変更します。
 
     縮尺は、視点を作成する際の重要な要素です。縮尺によって、マップをどの程度の近さで表示するかが決まります。縮尺とは、地図上の距離と実世界の距離との比率を表します。この[変換ツール](https://developers.arcgis.com/documentation/mapping-and-location-services/reference/zoom-levels-and-scale/#conversion-tool)を使用すると、ズーム レベルに対して縮尺がどのように変化するかを確認でき、両者の関係についてさらに理解を深めることができます。
 
