@@ -109,7 +109,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
         * **Name**: `Tutorial`
         * **Package name**： `com.example.app` に変更します。または、組織に合わせて変更してください。 
         * **Save location**: 新しいフォルダーに設定します。
-        * **Minimum SDK**: API 28 ("Pie"; Android 9.0)
+        * **Minimum SDK**: API 29 ("Pie"; Android 10.0)
         * **Build configuration language**: Kotlin DSL (build.gradle.kts)
 
 2. [プロジェクト] のツール ウィンドウで、現在のビューが [Android] であることを確認してください。チュートリアルの説明では、そのビューを参照しています。
@@ -199,7 +199,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 
 	2.0 より前の Kotlin バージョンを使用している場合は、Compose コンパイラーと Kotlin コンパイラーのバージョンが互換性があることを確認する必要があります。詳細については、[Compose to Kotlin Compatibility Map](https://developer.android.com/jetpack/androidx/releases/compose-kotlin) を参照してください。
 
-5. [Android] ビューから、[Gradle Scripts] > [libs.versions.toml] を開きます。`[version]` セクションで、ArcGIS Maps SDK for Kotlin のバージョン番号を宣言します。また、`[libraries]` セクションには、以下のライブラリの宣言を追加します。
+5. [Android] ビューから、[Gradle Scripts] > [libs.versions.toml] を開きます。`[versions]` セクションで、ArcGIS Maps SDK for Kotlin のバージョン番号を宣言します。また、`[libraries]` セクションには、以下のライブラリの宣言を追加します。
     * `arcgis-maps-kotlin`
     * `arcgis-maps-kotlin-toolkit-bom`
     * `arcgis-maps-kotlin-toolkit-geoview-compose`
@@ -322,7 +322,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 
     {{< callout type = "warning">}}
 
-    以下のコード ブロックでコンポーザブル関数 [com.arcgismaps.tookit.geoviewcompose.MapView](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-map-view.html) をインポートしていることを確認してください。これは [ArcGIS Maps SDK for Kotlin Toolkit](https://github.com/Esri/arcgis-maps-sdk-kotlin-toolkit) で定義されています。コンポーザブルに対応したコードでは ArcGIS Maps SDK API の [com.arcgismaps.mapping.view.MapView](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping.view/-map-view/index.html) という名前のクラスは使用しないでください。
+    以下のコード ブロックでコンポーザブル関数 [com.arcgismaps.toolkit.geoviewcompose.MapView](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-map-view.html) をインポートしていることを確認してください。これは [ArcGIS Maps SDK for Kotlin Toolkit](https://github.com/Esri/arcgis-maps-sdk-kotlin-toolkit) で定義されています。コンポーザブルに対応したコードでは ArcGIS Maps SDK API の [com.arcgismaps.mapping.view.MapView](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps.mapping.view/-map-view/index.html) という名前のクラスは使用しないでください。
 
     {{< /callout >}}
 
@@ -613,13 +613,16 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
             override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
 
-                authenticatorState.oAuthUserConfiguration = OAuthUserConfiguration(
-                
-                    portalUrl = "https://www.arcgis.com",
-                    clientId = "YOUR_CLIENT_ID",
-                    redirectUrl = "YOUR_REDIRECT_URL"
+                authenticatorState.oAuthUserConfigurations = listOf(
+                    OAuthUserConfiguration(
 
+                        portalUrl = "https://www.arcgis.com",
+                        clientId = "YOUR_CLIENT_ID",
+                        redirectUrl = "YOUR_REDIRECT_URL"
+
+                    )
                 )
+
 
                 enableEdgeToEdge()
 
@@ -755,7 +758,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
                 when (authenticationMode) {
                     AuthenticationMode.API_KEY -> { 
                         //追加開始
-                        ArcGISEnvironment.apiKey = Apikey.create("YOUR_ACCESS_TOKEN")
+                        ArcGISEnvironment.apiKey = ApiKey.create("YOUR_ACCESS_TOKEN")
                         //追加終了  
                     }
             ``` 
