@@ -30,12 +30,12 @@ aliases = ["/create-startup-app-android/","/tips/android/create-app/"]
 このチュートリアルを実施するには、以下が必要です。
 
 1. API キーにアクセスするための ArcGIS 開発者アカウント。アカウントをお持ちでない場合は、[サインアップ](https://location.arcgis.com/sign-up/)（無料）してください。アカウントの作成方法は「[開発者アカウントの作成](../../get-dev-account/)」をご覧ください。
-2. 開発環境が[システム要件](https://developers.arcgis.com/swift/reference/system-requirements/)を満たしていることを確認します。
+2. 開発環境が[システム要件](https://developers.arcgis.com/kotlin/system-requirements)を満たしていることを確認します。
 3. Kotlin で Android 開発をするための IDE。
 
 {{< callout >}}
 
-このチュートリアル アプリを作成するには、最新の安定板 Android Studio を使用することが推奨されます。ただし、以下の手順で説明されているコードは Kotlin をサポートする最新の Android IDE であれば、どれでも動作するはずです。
+このチュートリアル アプリを作成するには、最新の安定版 Android Studio を使用することを推奨します。ただし、以下の手順で説明されているコードは Kotlin をサポートする最新の Android IDE であれば、どれでも動作するはずです。
 
 {{< /callout >}}
 
@@ -104,7 +104,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 1. Android Studio を開きます。
     * [Welcome to Android Studio] ウィンドウで [New Project] をクリックします。  
     または、メニュー バーで [File] → [New] → [New Project] をクリックします。
-    * [Create New Project] ウィンドウで、[Phone and Tablet] タブが選択されていることを確認してから、[Empty Activity] を選択して、[Next] をクリックします。
+    * [New Project] ウィンドウで、[Phone and Tablet] タブが選択されていることを確認してから、[Empty Activity] を選択して、[Next] をクリックします。
     * 次のウィンドウで、以下の項目を設定し、[Finish] をクリックします。
         * **Name**: `Tutorial`
         * **Package name**： `com.example.app` に変更します。または、組織に合わせて変更してください。 
@@ -207,7 +207,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 
     Toolkit BOM のバージョンは、宣言したすべての Toolkit コンポーネントに適用されます。
 
-    [Gradle バージョン カタログ](https://developer.android.com/build/migrate-to-catalogs)は依存関係のバージョンを宣言するための標準的な Android の手法です。`build.gradle.kts` でバージョン番号を指定したり、`version.gradle` でバージョン番号を列挙する方法よりも推奨されています。Android Studio の最近のリリースでは、[New Project Wizard] がこの標準をサポートする `build.gradle.kts` と `gradle/libs.version.toml` ファイルを生成します。
+    [Gradle バージョン カタログ](https://developer.android.com/build/migrate-to-catalogs)は依存関係のバージョンを宣言するための標準的な Android の手法です。`build.gradle.kts` でバージョン番号を指定したり、`version.gradle` でバージョン番号を列挙する方法よりも推奨されています。Android Studio の最近のリリースでは、[New Project Wizard] がこの標準をサポートする `build.gradle.kts` と `gradle/libs.versions.toml` ファイルを生成します。
 
     Gradle バージョン カタログでは、BOM ファイルを使用して、BOM 内のすべての要素に対して単一のバージョン番号を指定することもできます。詳細については、ArcGIS Maps SDK for Kotlin Toolkit の `README` の [`Using the BOM`](https://github.com/Esri/arcgis-maps-sdk-kotlin-toolkit/blob/main/README.md#using-the-bom) を参照してください。
 
@@ -216,23 +216,23 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     ```toml {filename = "gradle/libs.versions.toml"}
     [versions]
 
-    arcgisMapsKotlin = "300.1.0"
+    arcgisMapsKotlin = "300.2.0"
 
 
     # Version numbers added by Android Studio New Project Wizard
-    agp = "9.2.1"
-    kotlin = "2.3.21"
-    coreKtx = "1.18.0"
+    agp = "9.3.2"
+    kotlin = "2.4.10"
+    coreKtx = "1.19.0"
     junit = "4.13.2"
     junitVersion = "1.3.0"
     espressoCore = "3.7.0"
-    lifecycleRuntimeKtx = "2.9.2"
+    lifecycleRuntimeKtx = "2.11.0"
     activityCompose = "1.13.0"
-    composeBom = "2026.04.01"
+    composeBom = "2026.08.00"
     # Other version numbers
 
     compileSdk = "37"
-    minSdk = "28"
+    minSdk = "29"
     targetSdk = "37"
 
 
@@ -314,7 +314,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 
 
 ### マップを作成する
-1. [Android] ビューから、[app] > [Kotlin+java] > [com.example.app] を右クリックし、リストから [New] > [package] を選択します。パッケージ名に **com.example.app.screens** と入力し、キーボードの **Enter** キーを押します。このステップで、すべての UI ファイルを含む新しいパッケージが作成します。
+1. [Android] ビューから、[app] > [Kotlin+java] > [com.example.app] を右クリックし、リストから [New] > [package] を選択します。パッケージ名に **com.example.app.screens** と入力し、キーボードの **Enter** キーを押します。このステップで、すべての UI ファイルを格納するための新しいパッケージを作成します。
 
 2. 作成した **screens** パッケージを右クリックし、リストから [New] > [Kotlin Class/File] を選択します。ポップアップ ウィンドウで [File] を選択し、ファイル名に **MainScreen** と入力し、キーボードの **Enter** キーを押します。
 
@@ -607,7 +607,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
             }
             ```
 
-   3. `setContent` ブロックで、[`DialogAuthenticator`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.authentication/-dialog-authenticator.html) コンポーザブル関数を呼び出し、`authenticatorState` を渡します。`DialogAuthenticator` 組み込み関数を、`MainScreen()` 組み込み関数の後で呼び出します。
+   3. `setContent` ブロックで、[`DialogAuthenticator`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.authentication/-dialog-authenticator.html) コンポーザブル関数を呼び出し、`authenticatorState` を渡します。`DialogAuthenticator` は、`MainScreen()` 組み込み関数の後に呼び出します。
 
             ```kt {filename = "MainActivity.kt"}
             override fun onCreate(savedInstanceState: Bundle?) {
@@ -664,7 +664,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
             ```
     {{< callout >}}
 
-    **ベスト プラクティス**:  OAuth 認証情報は、このチュートリアルの便宜のためにコードに直接保存されています。本番環境では、認証情報をソースコードに直接保存しないでください。
+    **ベスト プラクティス**:  OAuth 認証情報は、このチュートリアルの便宜のためにコードに直接保存されています。本番環境では、認証情報をソース コードに直接保存しないでください。
 
     {{</callout >}}
 
@@ -686,7 +686,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     Android Studio でアプリをビルドして実行する場合、まずデバイスを選択する必要があります。Android Studio のツール バーから、現在利用可能なデバイス（仮想および物理の両方）のドロップダウン リストにアクセスできます。
     <img src = https://apps.esrij.com/arcgis-dev/guide/img/startup-android200.0/currently-selected-android-virtual-device.png>
 
-    ツール バーのリストにアクセスできない場合は、[Tools] → [Device Manader] をクリックします。
+    ツール バーのリストにアクセスできない場合は、[Tools] → [Device Manager] をクリックします。
 
     富士山を中心に、地形ベースマップ レイヤーが追加されたマップが表示されます。マップ ビュー上でマウス ホイールをダブル クリック、ドラッグ、およびスクロールして、マップを操作します。
 
@@ -705,7 +705,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 ダウンロードしたソリューションには認証情報が含まれていないため、[認証の設定](#認証の設定)セクションで作成した開発者認証情報を追加する必要があります。
 
 ### ソリューションに開発者認証情報を設定する
-アプリのユーザが ArcGIS 位置情報サービスにアクセスできるようにするには、[認証の設定](#認証の設定)ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。  
+アプリのユーザーが ArcGIS ロケーション サービスにアクセスできるようにするには、[認証の設定](#認証の設定)ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。  
 
 {{<tabs items = "API キー認証,ユーザー認証">}}
 
@@ -761,7 +761,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
             ``` 
     {{< callout >}} 
 
-    **ベスト プラクティス**: アクセストークンは、このチュートリアルの便宜のためにコードに直接格納されています。本番環境では、認証情報をソース コードに直接保存しないでください。
+    **ベスト プラクティス**: アクセス トークンは、このチュートリアルの便宜のためにコードに直接格納されています。本番環境では、認証情報をソース コードに直接保存しないでください。
 
     {{< /callout >}}
 
@@ -805,7 +805,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
             ``` 
     {{< callout >}}
 
-    **ベスト プラクティス**: OAuth 認証情報は、このチュートリアルの便宜のためにコードに直接保存されています。本番環境では、認証情報をソースコードに直接保存しないでください。
+    **ベスト プラクティス**: OAuth 認証情報は、このチュートリアルの便宜のためにコードに直接保存されています。本番環境では、認証情報をソース コードに直接保存しないでください。
 
     {{< /callout >}}
 
@@ -824,4 +824,4 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
 これらのチュートリアルでは、追加の [API 機能](https://developers.arcgis.com/kotlin/key-features/)、[ArcGIS ロケーション サービス](https://developers.arcgis.com/documentation/mapping-and-location-services/)、および [ArcGIS ツール](https://developers.arcgis.com/documentation/mapping-and-location-services/tools/)の使用方法について説明します。(英語ページ)
 
 * [ポイント、ライン、およびポリゴンの追加](https://developers.arcgis.com/kotlin/maps-2d/tutorials/add-a-point-line-and-polygon/)
-* [フィーチャ レイヤの追加](https://developers.arcgis.com/kotlin/layers/tutorials/add-a-feature-layer/)
+* [フィーチャ レイヤーの追加](https://developers.arcgis.com/kotlin/layers/tutorials/add-a-feature-layer/)

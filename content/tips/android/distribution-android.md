@@ -139,12 +139,14 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
 
 ### ライセンス キーを使用した認証
 
-取得したライセンス キーを利用して、アプリケーションを認証することができます。
+ライセンス キーを使用するには、アプリケーション開発中にコードを追加してライセンス レベルを設定し、ライセンス キーをアプリケーションに組み込む必要があります。
 
-アプリケーションのコードにおいて SDK の機能が呼び出される前に、以下のコードを使用して配布パックのライセンス キーを設定します。
+1. コード内で、SDK の機能が使用される前に実行される箇所を見つけます。
+2. [`ArcGISEnvironment`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps/-arc-g-i-s-environment/index.html) シングルトン オブジェクトの [`setLicense()`](https://developers.arcgis.com/kotlin/api-reference/arcgis-maps-kotlin/com.arcgismaps/-arc-g-i-s-environment/set-license.html) メソッドを呼び出し、ライセンス文字列と必要なエクステンション ライセンスを使用してアプリにライセンスを設定します。
+
+次の例は、エクステンションなしのライセンス文字列を設定する方法を示しています。
 
 ```kotlin
-// 取得したライセンス文字列でアプリのライセンスを設定します
 val licenseKey = LicenseKey.create("nativelite,3000,rud#########,day-month-year,####################")
     ?: return showError("Null license string.")
 try {
@@ -156,7 +158,7 @@ catch(e: LicensingException) {
 }
 ```
 
-Extension ライセンスを認証する場合は以下のコードを使用します。
+エクステンション ライセンスを認証する場合は以下のコードを使用します。
 
 ```kotlin
 // 基本ライセンスとエクステンション ライセンスのリストを設定します

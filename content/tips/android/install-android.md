@@ -9,7 +9,7 @@ aliases = ["install-android-200.x"]
 
 このインストール ガイドでは、ArcGIS Maps SDK for Kotlin (バージョン 300.x) のインストールとセットアップ手順を紹介します。マップを表示する方法については「[アプリの作成](../../../guide/create-app/create-startup-app-android/)」のチュートリアルをご覧ください。
 
-ArcGIS Maps SDK for Kotlin をインストールする前に、開発マシンが[システム要件](https://developers.arcgis.com/kotlin/reference/system-requirements/)を満たしていることを確認してください。アプリを実行するすべてのターゲット デバイスには、Android API レベルの最小バージョンが必要です。詳細については、[システム要件](https://developers.arcgis.com/kotlin/reference/system-requirements/)を参照してください。
+ArcGIS Maps SDK for Kotlin をインストールする前に、開発マシンが[システム要件](https://developers.arcgis.com/kotlin/reference/system-requirements/)を満たしていることを確認してください。アプリを実行するすべてのターゲット デバイスには、Android API レベルの最小要件を満たしている必要があります。詳細については、[システム要件](https://developers.arcgis.com/kotlin/reference/system-requirements/)を参照してください。
 
 [Gradle](https://gradle.org/) を使用してインストールすることをお勧めします。これにより、[Esri の Maven リポジトリー](https://esri.jfrog.io/artifactory/arcgis)から必要な依存関係と SDK バイナリーがインストールされます。
 
@@ -38,66 +38,66 @@ Android Studio の [New Project] ウィザードで作成したプロジェク�
 
 	```gradle {filename="build.gradle.kts (Module: app)"}
 	plugins {
-		alias(libs.plugins.android.application)
-		alias(libs.plugins.kotlin.compose)
+			alias(libs.plugins.android.application)
+			alias(libs.plugins.kotlin.compose)
 	}
 
 	android {
-		namespace = "com.example.app"
-		compileSdk {
-			version = release(libs.versions.compileSdk.get().toInt())
-		}
-
-		defaultConfig {
-			applicationId = "com.example.app"
-			minSdk = libs.versions.minSdk.get().toInt()
-			targetSdk = libs.versions.targetSdk.get().toInt()
-			versionCode = 1
-			versionName = "1.0"
-			testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-			vectorDrawables {
-				useSupportLibrary = true
+			namespace = "com.example.app"
+			compileSdk {
+					version = release(libs.versions.compileSdk.get().toInt())
 			}
-		}
 
-		buildTypes {
-			release {
-				isMinifyEnabled = false
-				proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+			defaultConfig {
+					applicationId = "com.example.app"
+					minSdk = libs.versions.minSdk.get().toInt()
+					targetSdk = libs.versions.targetSdk.get().toInt()
+					versionCode = 1
+					versionName = "1.0"
+					testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+					vectorDrawables {
+							useSupportLibrary = true
+					}
 			}
-		}
-		compileOptions {
-			sourceCompatibility = JavaVersion.VERSION_17
-			targetCompatibility = JavaVersion.VERSION_17
-		}
-		buildFeatures {
-			compose = true
-		}
+
+			buildTypes {
+					release {
+							isMinifyEnabled = false
+							proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+					}
+			}
+			compileOptions {
+					sourceCompatibility = JavaVersion.VERSION_17
+					targetCompatibility = JavaVersion.VERSION_17
+			}
+			buildFeatures {
+					compose = true
+			}
 	}
 
 	dependencies {
 
-		implementation(libs.androidx.core.ktx)
-		implementation(libs.androidx.lifecycle.runtime.ktx)
-		implementation(libs.androidx.activity.compose)
-		implementation(platform(libs.androidx.compose.bom))
-		implementation(libs.androidx.ui)
-		implementation(libs.androidx.ui.graphics)
-		implementation(libs.androidx.ui.tooling.preview)
-		implementation(libs.androidx.material3)
-		testImplementation(libs.junit)
-		androidTestImplementation(libs.androidx.junit)
-		androidTestImplementation(libs.androidx.espresso.core)
-		androidTestImplementation(platform(libs.androidx.compose.bom))
-		androidTestImplementation(libs.androidx.ui.test.junit4)
-		debugImplementation(libs.androidx.ui.tooling)
-		debugImplementation(libs.androidx.ui.test.manifest)
+			implementation(libs.androidx.core.ktx)
+			implementation(libs.androidx.lifecycle.runtime.ktx)
+			implementation(libs.androidx.activity.compose)
+			implementation(platform(libs.androidx.compose.bom))
+			implementation(libs.androidx.ui)
+			implementation(libs.androidx.ui.graphics)
+			implementation(libs.androidx.ui.tooling.preview)
+			implementation(libs.androidx.material3)
+			testImplementation(libs.junit)
+			androidTestImplementation(libs.androidx.junit)
+			androidTestImplementation(libs.androidx.espresso.core)
+			androidTestImplementation(platform(libs.androidx.compose.bom))
+			androidTestImplementation(libs.androidx.ui.test.junit4)
+			debugImplementation(libs.androidx.ui.tooling)
+			debugImplementation(libs.androidx.ui.test.manifest)
 
-		// ArcGIS Maps for Kotlin - SDK dependency
-		implementation(libs.arcgis.maps.kotlin)
-		implementation(platform(libs.arcgis.maps.kotlin.toolkit.bom))
-		implementation(libs.arcgis.maps.kotlin.toolkit.geoview.compose)
-		implementation(libs.arcgis.maps.kotlin.toolkit.authentication)
+			// ArcGIS Maps for Kotlin - SDK dependency
+			implementation(libs.arcgis.maps.kotlin)
+			implementation(platform(libs.arcgis.maps.kotlin.toolkit.bom))
+			implementation(libs.arcgis.maps.kotlin.toolkit.geoview.compose)
+			implementation(libs.arcgis.maps.kotlin.toolkit.authentication)
 
 	}
 	``` 
@@ -106,7 +106,7 @@ Android Studio の [New Project] ウィザードで作成したプロジェク�
 
 	2.0 より前の Kotlin バージョンを使用している場合は、Compose コンパイラーと Kotlin コンパイラーのバージョンが互換性があることを確認する必要があります。詳細については、[Compose to Kotlin Compatibility Map](https://developer.android.com/jetpack/androidx/releases/compose-kotlin?hl=ja) を参照してください。
 	
-3. [Android] ビューから、[Gradle Scripts] > [libs.versions.toml] を開きます。`[version]` セクションで、ArcGIS Maps SDK for Kotlin のバージョン番号を宣言します。また、`[libraries]` セクションには、次のライブラリーの宣言を追加します。
+3. [Android] ビューから、[Gradle Scripts] > [libs.versions.toml] を開きます。`[versions]` セクションで、ArcGIS Maps SDK for Kotlin のバージョン番号を宣言します。また、`[libraries]` セクションには、次のライブラリーの宣言を追加します。
 	* ArcGIS Maps SDK for Kotlin SDK
 	* ArcGIS Maps SDK for Kotlin Toolkit BOM
 	* アプリで使用するすべてのツールキット コンポーネント。マップ ビューまたはシーン ビューを表示するには、コンポーザブルな [`MapView`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-map-view.html) と[`SceneView`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-scene-view.html) を含む `geoview-compose` モジュールの宣言が必要です。ユーザー認証を実装するには、`authentication` モジュールが必要です。
@@ -120,7 +120,7 @@ Android Studio の [New Project] ウィザードで作成したプロジェク�
 
    ```toml {filename = "gradle/libs.versions.toml"}   
 	[versions]
-	arcgisMapsKotlin = "300.1.0"
+	arcgisMapsKotlin = "300.2.0"
 
 	[libraries]
 	arcgis-maps-kotlin = { group = "com.esri", name = "arcgis-maps-kotlin", version.ref = "arcgisMapsKotlin" }
@@ -135,29 +135,26 @@ Android Studio の [New Project] ウィザードで作成したプロジェク�
 
 ```toml {filename = "gradle/libs.versions.toml"}
 [versions]
-
-arcgisMapsKotlin = "300.1.0"
-
+arcgisMapsKotlin = "300.2.0"
 
 # Version numbers added by Android Studio New Project Wizard
-agp = "9.2.1"
-kotlin = "2.3.21"
-coreKtx = "1.18.0"
+agp = "9.3.2"
+kotlin = "2.4.10"
+coreKtx = "1.19.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
-lifecycleRuntimeKtx = "2.9.2"
+lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
-composeBom = "2026.04.01"
+composeBom = "2026.08.00"
 # Other version numbers
 
 compileSdk = "37"
-minSdk = "28"
+minSdk = "29"
 targetSdk = "37"
 
 
 [libraries]
-
 arcgis-maps-kotlin = { group = "com.esri", name = "arcgis-maps-kotlin", version.ref = "arcgisMapsKotlin" }
 arcgis-maps-kotlin-toolkit-bom = { group = "com.esri", name = "arcgis-maps-kotlin-toolkit-bom", version.ref = "arcgisMapsKotlin" }
 arcgis-maps-kotlin-toolkit-geoview-compose = { group = "com.esri", name = "arcgis-maps-kotlin-toolkit-geoview-compose" }
@@ -235,7 +232,7 @@ ArcGIS Maps SDK for Kotlinの機能の中には、アプリで使用する際に
 ### Android のストレージと権限
 Android API レベル 30 以降、すべてのアプリは Android デバイスのファイル システムにアクセスするために[対象範囲別ストレージ](https://developer.android.com/training/data-storage#scoped-storage)を使用します。対象範囲別ストレージでは、アプリは (1)自身のファイルと (2)メディア ストア内の共有ファイルにアクセスできます。`<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>` 権限の宣言はサポートされなくなりました。
 
-Android のストレージは、API レベル 29 以降、劇的に変化しています。Android のストレージと権限の詳細については、次のリンクを参照してください。
+Android のストレージは、API レベル 29 以降、大きく変化しています。Android のストレージと権限の詳細については、次のリンクを参照してください。
 
 * [データ ストレージとファイル ストレージの概要](https://developer.android.com/training/data-storage?hl=ja#permissions)
 * [Android ストレージのユース ケースとおすすめの方法](https://developer.android.com/training/data-storage/use-cases?hl=ja)
@@ -276,7 +273,7 @@ Android マニフェストに [uses-feature 要素](https://developer.android.co
 [ArcGIS Maps SDK for Kotlin Toolkit](https://github.com/Esri/arcgis-maps-sdk-kotlin-toolkit/tree/main) には、アプリ開発を簡素化する Compose に対応したコンポーネント (コントロールとユーティリティー) が含まれています。[`MapView`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-map-view.html) と [`SceneView`](https://developers.arcgis.com/kotlin/toolkit-api-reference/arcgis-maps-kotlin-toolkit/com.arcgismaps.toolkit.geoviewcompose/-scene-view.html) のコンポーザブル関数を使用するには、モジュール レベルの `build.gradle.kts` に次の依存関係を含めます。
 
 ```gradle
-implementation(platform("com.esri:arcgis-maps-kotlin-toolkit-bom:300.1.0"))
+implementation(platform("com.esri:arcgis-maps-kotlin-toolkit-bom:300.2.0"))
 implementation("com.esri:arcgis-maps-kotlin-toolkit-geoview-compose")
 implementation("com.esri:arcgis-maps-kotlin-toolkit-authentication")
 ```
@@ -308,7 +305,7 @@ Toolkit には、Compose に対応した他の特別なコンポーネントも�
 
 {{< /callout >}}
 
-ローカルでドキュメントを公開する方法。
+ローカル環境でドキュメントを公開する方法。
 
 * 使用する SDK のドキュメントを[ダウンロード](https://developers.arcgis.com/kotlin/downloads/)します。ダウンロードしたファイルは、.zip アーカイブ形式になっています。
 * アーカイブをローカル フォルダーに展開します。展開されたアーカイブには、`public` と `install` という 2 つのサブフォルダーがあります。
