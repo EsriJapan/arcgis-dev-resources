@@ -65,7 +65,7 @@ Android Studio の最新リリースである Meerkat 2024.3.1 以降を使用�
 
 ## 認証の設定
 
-このチュートリアルで使用するセキュアな ArcGIS ロケーション サービスにアクセスするには、ArcGIS Location Platform または ArcGIS Online アカウントを使用して、API キー認証を実装する必要があります。
+このチュートリアルで使用するセキュアな ArcGIS ロケーション サービスにアクセスするには、ArcGIS Location Platform または ArcGIS Online アカウントを使用して、API キー認証またはユーザー認証を実装する必要があります。
 
 {{<tabs>}}
     {{<tab name = "API キー認証">}}
@@ -198,7 +198,7 @@ ArcGIS Maps SDK for Flutter を使用する際、データの変更に応じて 
     ```
 2. 以下のコマンドを実行します。
     ```powershell
-    dart pub add arcgis_maps
+    flutter pub add arcgis_maps
     ```
 3. 以下のコマンドを実行します。
     ```powershell
@@ -208,6 +208,10 @@ ArcGIS Maps SDK for Flutter を使用する際、データの変更に応じて 
     ```powershell
     dart run arcgis_maps install
     ```
+
+    {{<callout type = "info">}}
+Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+	{{</callout>}}
 5. **main.dart** に戻ります。
 6. `arcgis_maps` パッケージをインポートします。
     ```dart {filename = "main.dart"}
@@ -226,7 +230,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
                 applicationId = "com.example.app.display_a_map"
                 // アプリケーションの要件に合わせて次の値を更新します。
                 // 詳細については https://flutter.dev/to/review-gradle-config を参照してください。
-                minSdk = 28 //変更
+                minSdk = 29 //変更
                 targetSdk = flutter.targetSdkVersion
                 versionCode = flutter.versionCode
                 versionName = flutter.versionName
@@ -248,7 +252,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
    1. 以下のコマンドを実行して、プロジェクト内のデフォルトの Xcode ワークスペースを開きます。
 
-    	    ```powrshell
+    	    ```powershell
     	    open ios/Runner.xcworkspace
     	    ```  
 
@@ -290,7 +294,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
                 
                 runApp(
                 
-                    const MainApp()
+                    const MaterialApp(home: MainApp())
                 
                 );
             }
@@ -366,7 +370,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
                 </intent-filter>
             </activity>
             ```
-            `YOUR_CALLBACK_URL_SCHEME_HERE` を、先ほど[認証を設定した](#認証の設定)際に使用しダイレクト URL のスキームに置き換えてください。これは、ログイン フローが完了した後、ブラウザーがアプリに通信を戻すために必要です。  
+            `YOUR_CALLBACK_URL_SCHEME_HERE` を、先ほど[認証を設定した](#認証の設定)際に使用したリダイレクト URL のスキームに置き換えてください。これは、ログイン フローが完了した後、ブラウザーがアプリに通信を戻すために必要です。  
 
             たとえば、**my-app://auth** のようなリダイレクト URL がある場合、スキームの値は **my-app** となります。この値は、アクティビティー内の `YOUR_CALLBACK_URL_SCHEME_HERE` を置き換えることになります。
     {{</tab>}}
@@ -552,7 +556,11 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
     ```csharp {filename = "main.dart"}
     void onMapViewReady() {
 
-        final map = ArcGISMap.withBasemapStyle(BasemapStyle.arcGISTopographic);
+        final basemapStyleParams = BasemapStyleParameters();
+        basemapStyleParams.specificLanguage = "ja"; //ベースマップの言語を日本語に設定
+
+        final basemap = Basemap.withStyle(BasemapStyle.arcGISTopographic, parameters: basemapStyleParams); //ベースマップに設定を適用
+        final map = ArcGISMap.withBasemap(basemap); //設定したベースマップでマップを生成
 
         //追加開始
         _mapViewController.arcGISMap = map;
@@ -572,7 +580,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
 ### アプリを実行する
 1. Android エミュレーター、iOS シミュレーター、または物理的なデバイスが設定され、実行されていることを確認します。
-2. VS Codeで、[Run] > [Run Without Debugging] を選択します。
+2. VS Codeで、[Run] > [Run Without Debugging] を選択します。もしくは、ターミナルで `flutter run` を実行することもできます。
 
 富士山を中心に、地形図のベースマップ レイヤーが表示された地図が表示されます。マップ ビューをピンチ、ドラッグ、またはダブルタップして、地図を閲覧してください。
 
@@ -605,7 +613,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
         
                 runApp(
                     
-                    const MainApp()
+                    const MaterialApp(home: MainApp())
                     
                 );
             }
@@ -613,7 +621,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 
     {{< callout >}}
 
-    **ベスト プラクティス**: このチュートリアルでは便宜上、アクセス トークンをコードに直接格納しています。アクセス トークンをソース コードに格納することはベスト プラクティスではありません。
+    **ベスト プラクティス**:このチュートリアルでは、便宜上、アクセストークンをコード内に直接格納しています。本番環境では、認証情報をソースコード内に直接格納しないでください。
 
     {{</callout >}}
     {{</tab>}}
@@ -661,7 +669,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
                                 //追加開始
                                 child: Authenticator(
                                     oAuthUserConfigurations: [_oAuthUserConfiguration],
-                                //追加開始
+                                //追加終了
                                     child: ArcGISMapView(
                                         controllerProvider: () => _mapViewController,
                                         onMapViewReady: onMapViewReady,
@@ -676,7 +684,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
         }
         ```
     {{< callout >}}
-    **ベスト プラクティス**: このチュートリアルでは便宜上、アクセス トークンをコードに直接格納しています。アクセス トークンをソース コードに格納することはベスト プラクティスではありません。
+    **ベスト プラクティス**:このチュートリアルでは、便宜上、OAuth の認証情報をコード内に直接記述しています。本番環境では、認証情報をソース コード内に直接記述しないでください。
     {{</callout >}}
     3. Android のみ、ユーザー認証にはシステム ブラウザーが必要です。プロジェクトの Android マニフェストに、以下のアクティビティーを追加してください。
         ```xml {filename = "android/app/src/main/AndroidManifest.xml"}
@@ -716,10 +724,15 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 2. 次のコマンドを実行します。
     ```shell
     dart run arcgis_maps install
-    ```
+    ```  
+
+
+    {{<callout type = "info">}}
+Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+	{{</callout>}}
 
 3. Android エミュレーター、iOS シミュレーター、または物理的なデバイスが設定され、実行されていることを確認します。
-4. VS Code で、[Run] > [Run Without Debugging] を選択します。
+4. VS Code で、[Run] > [Run Without Debugging] を選択します。もしくは、ターミナルで `flutter run` を実行することもできます。
 
 カリフォルニア州のサンタモニカ山脈を中心に、地形図のベースマップ レイヤーが表示された地図が表示されます。地図ビューをピンチ、ドラッグ、またはダブルタップして、地図を閲覧してください。
 

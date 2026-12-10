@@ -9,7 +9,7 @@ aliases = ["install-flutter-200.x"]
 
 このインストール ガイドでは、ArcGIS Maps SDK for Flutter のインストールとセットアップ手順を紹介します。マップを表示する方法については「[アプリの作成](../../../guide/create-app/create-startup-app-flutter/)」のチュートリアルをご覧ください。
 
-ArcGIS Maps SDK for Flutter をインストールする前に、開発マシンが [動作環境](https://www.esrij.com/products/arcgis-maps-sdk-for-flutter/spec/) を満たしていることを確認してください。
+ArcGIS Maps SDK for Flutter をインストールする前に、開発マシンが [動作環境](https://www.esrij.com/products/arcgis-maps-sdk-for-flutter/spec/) を満たしていることを確認してください。[Flutter](https://flutter.dev/) をまだインストールしたことがない場合は、[Get started (英語)](https://developers.arcgis.com/flutter/get-started/) をご覧ください。
 
 {{< callout >}}
 
@@ -31,11 +31,11 @@ ArcGIS Maps SDK for Flutter は、Flutter のパッケージ リポジトリー�
 3. プロジェクトの依存関係に `arcgis_maps` パッケージを追加します。
 
 	```shell
-	dart pub add arcgis_maps
+	flutter pub add arcgis_maps
 	```  
 	<!-- 上の行の空白を消すと、`の数がおかしくなるので注意。以下、Shell タグは同様。 bash,sh,shell-scriptも。-->
 
-	[`dart pub add`](https://dart.dev/tools/pub/cmd/pub-add) は、`arcgis_maps` パッケージを依存関係として [`pubspec.yaml`](https://docs.flutter.dev/tools/pubspec) に追加し、`pubspec.yaml` を解決するために依存関係を取得します。
+	`flutter pub add` は、`arcgis_maps` パッケージを依存関係として [`pubspec.yaml`](https://docs.flutter.dev/tools/pubspec) に追加し、`pubspec.yaml` を解決するために依存関係を取得します。
 
 4. 以下のコマンドを実行して、すべての依存関係を最新の互換性のあるバージョンにアップデートします。
 
@@ -53,6 +53,10 @@ ArcGIS Maps SDK for Flutter は、Flutter のパッケージ リポジトリー�
 
 	このコマンドを実行すると、ArcGIS Maps のコア機能のバイナリー配布が Flutter プロジェクトにダウンロードされ、セットアップされます。ソース管理にチェックする場合は、`.gitignore` ファイルに `arcgis_maps_core` を追加することをお勧めします。
 
+	{{<callout type = "info">}}
+	Windows では、このコマンドの実行にシンボリック リンクの作成権限が必要です。[管理者権限のコマンド プロンプト](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj717276(v=ws.11))で実行するか、Windows の設定で[開発者モードを有効](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode#enable-developer-mode)にしてください。
+	{{</callout>}}
+
 この API を使用するには、以下の import 文を dart コード（.dart）ファイルに追加します。
 
 ```dart
@@ -60,14 +64,14 @@ import 'package:arcgis_maps/arcgis_maps.dart';
 ```
 
 ## プラットフォーム固有の構成
-Android、iOS、またはその両方のアプリを開発する際、Flutter のツールセットでは、いくつかの設定バージョンに対してデフォルト値が設定されています。これらは、新しいプロジェクトを作成する際にあらかじめ設定されます。以下に示す更新内容は、最新バージョンの ArcGIS Maps SDK for Flutter パッケージを使用してアプリケーションをコンパイルするために、これらのデフォルト設定に変更を加える必要があるものです。詳細については、[システム要件](https://developers.arcgis.com/flutter/system-requirements/system-requirements-for-300-1/)のページをご覧ください。
+Android、iOS、またはその両方のアプリを開発する際、Flutter のツールセットでは、いくつかの設定バージョンに対してデフォルト値が設定されています。これらは、新しいプロジェクトを作成する際にあらかじめ設定されます。以下に示す更新内容は、最新バージョンの ArcGIS Maps SDK for Flutter パッケージを使用してアプリケーションをコンパイルするために、これらのデフォルト設定に変更を加える必要があるものです。詳細については、[システム要件](https://developers.arcgis.com/flutter/system-requirements/system-requirements-for-300-2/)のページをご覧ください。
 
 {{< tabs >}}
 
 	{{< tab name="Android" >}}
 
    1. 以下の最低要件を更新します。
-		   * Android の最低 SDK バージョン: `28`
+		   * Android の最低 SDK バージョン: `29`
 
 			```gradle {filename="android/app/build.gradle.kts"}
 			defaultConfig {
@@ -75,7 +79,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 			    applicationId = "com.esri.flutter_project_template"
 			    // You can update the following values to match your application needs.
 			    // For more information, see: https://flutter.dev/to/review-gradle-config.
-				minSdk = 28 // 変更
+				minSdk = 29 // 変更
 			    targetSdk = flutter.targetSdkVersion
 			    versionCode = flutter.versionCode
 			    versionName = flutter.versionName
@@ -169,7 +173,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 	この手順では、プロジェクトの Podfile に記述されているカスタム コードが ArcGIS Maps SDK for Flutter のみであることを前提としています。
 	{{</callout>}}
 
-   1. 開発用マシンが[システム要件](https://developers.arcgis.com/flutter/system-requirements/system-requirements-for-300-1/)を満たしていることを確認してください。
+   1. 開発用マシンが[システム要件](https://developers.arcgis.com/flutter/system-requirements/system-requirements-for-300-2/)を満たしていることを確認してください。
    2. Flutter 3.44 以降、Swift Package Manager はデフォルトで有効になっています。Swift Package Manager が有効になっていることを確認するには、2 つの方法があります。1 つ目の方法は、単一のプロジェクトに対して Swift Package Manager を有効にするものです。これにより、グローバルな設定に関係なく、ローカル開発環境でそのプロジェクトを読み込むすべてのユーザーが Swift Package Manager を使用するようになります。
 
 			```yaml {filename = "pubspec.yaml"}
@@ -190,7 +194,7 @@ Android、iOS、またはその両方のアプリを開発する際、Flutter �
 			flutter config --enable-swift-package-manager
 			``` 
 
-			詳細については、Flutter のドキュメント「[アプリ開発者向け Swift Package Manager（英語）](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)」を参照し、プロジェクトに最適なアプローチを選択してください。
+			詳細については、Flutter のドキュメント「[アプリ開発者向け Swift Package Manager (英語)](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)」を参照し、プロジェクトに最適なアプローチを選択してください。
 	
    3. ターミナルを開き、Flutter プロジェクト ディレクトリー内の `ios` フォルダーに移動してください。
    4. `Podfile`、`Podfile.lock`、および `Pods` ディレクトリーを削除してください。
@@ -262,6 +266,9 @@ end
 ### サンプル コード
 独自のアプリケーションに追加できるさまざまな強力な機能を説明した、実践的なサンプル コードを入手できます。 サンプルを検索し、[サンプル ドキュメント](https://developers.arcgis.com/flutter/sample-code/)で関連するコードを参照するか、[サンプル リポジトリ](https://github.com/Esri/arcgis-maps-sdk-flutter-samples)からコードをダウンロードしてローカルで実行します。
 
+### ArcGIS Maps SDk for Flutter Toolkit
+ArcGIS Maps SDK for Flutter チームがメンテナンスを行っているオープンソース プロジェクトである [ArcGIS Maps SDK for Flutter Toolkit](https://developers.arcgis.com/flutter/toolkit/) には、アプリ開発を簡素化するウィジェットが含まれています。
+
 ### スタンドアロンの開発者向けドキュメント
 
 ダウンロード ページ から、開発者向けドキュメントをアーカイブとして[ダウンロード](https://developers.arcgis.com/flutter/downloads/)できます。アーカイブには、ローカル Web サーバからドキュメントを提供する手順が含まれているため、インターネットに接続しなくてもドキュメントにアクセスできます。スタンドアロン ドキュメントには、開発者ガイド、API リファレンス、チュートリアル、およびサンプル ドキュメントが含まれています。このドキュメントは、パブリックなインターネット上ではなく、ローカルのスタンドアロン コンピューターまたは内部ネットワーク上で実行するように設計されています。
@@ -293,6 +300,6 @@ end
 #### Electronic Navigational Charts (ENC)
 航海用電子海図（ENC）は、水路や海上の情報を可視化し、分析するためのジオリファレンスされたベクター データセットです。SDK は、[国際水路機関（IHO）](https://iho.int/en/)の [S-57 規格](https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf)に準拠した ENC をサポートしています。
 
-航海用電子海図 (ENC) を使用する場合は、ダウンロード ページから [hydrography](https://developers.arcgis.com/kotlin/downloads/#hydrography-data) データをダウンロードします。
+航海用電子海図 (ENC) を使用する場合は、ダウンロード ページから [hydrography](https://developers.arcgis.com/flutter/downloads/#hydrography-data) データをダウンロードします。
 
-ENC データの操作の詳細については、[Display electronic navigational charts](https://developers.arcgis.com/kotlin/layers/display-electronic-navigational-charts/) のトピックを参照してください。
+ENC データの操作の詳細については、[Display electronic navigational charts](https://developers.arcgis.com/flutter/layers/display-electronic-navigational-charts/) のトピックを参照してください。

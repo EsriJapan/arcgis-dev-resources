@@ -139,9 +139,12 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
 
 ### ライセンス キーを使用した認証
 
-取得したライセンス キーを利用して、アプリケーションを認証することができます。
+ライセンス キーを使用するには、アプリケーション開発中にコードを追加してライセンス レベルを設定し、ライセンス キーをアプリケーションに組み込む必要があります。
 
-アプリケーションのコードにおいて SDK の機能が呼び出される前に、以下のコードを使用して配布パックのライセンス キーを設定します。
+1. コード内で、SDK の機能が使用される前に実行される箇所を見つけます。
+2. [`ArcGISEnvironment`](https://developers.arcgis.com/flutter/api-reference/reference/arcgis_maps/ArcGISEnvironment-class.html) シングルトン オブジェクトの [`setlicenseUsingKey()`](https://developers.arcgis.com/flutter/api-reference/reference/arcgis_maps/ArcGISEnvironment/setLicenseUsingKey.html) メソッドを呼び出し、ライセンス キーと必要に応じて拡張ライセンスを使用してアプリにライセンスを付与します。
+
+次の例は、拡張機能なしのライセンス文字列を設定する方法を示しています。
 
 ```dart
 // 取得したライセンス文字列でアプリのライセンスを設定します
