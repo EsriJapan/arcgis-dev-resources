@@ -376,7 +376,7 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
         // 地形図スタイルと言語パラメーターからベースマップを作成
         val basemap = Basemap(BasemapStyle.ArcGISTopographic, basemapStyleParameters)
 
-        return ArcGISMap(BasemapStyle.ArcGISTopographic).apply {
+        return ArcGISMap(basemap).apply {
 
         }
         // 追加終了
@@ -391,7 +391,15 @@ Android Studio を使用してアプリを作成し、API を参照するよう�
     ```kt {filename = "MainScreen.kt"}
     fun createMap(): ArcGISMap {
 
-        return ArcGISMap(BasemapStyle.ArcGISTopographic).apply {
+        // ベースマップのラベルを日本語で表示するためのパラメーター
+        val basemapStyleParameters = BasemapStyleParameters().apply {
+            specificLanguage = "ja"
+        }
+
+        // 地形図スタイルと言語パラメーターからベースマップを作成
+        val basemap = Basemap(BasemapStyle.ArcGISTopographic, basemapStyleParameters)
+
+        return ArcGISMap(basemap).apply {
 
             // 追加開始
             initialViewpoint = Viewpoint(
