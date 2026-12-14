@@ -20,7 +20,7 @@ ArcGIS Maps SDK for .NET NuGet パッケージは、NuGet.org でホストされ
 
 1. [Visual Studio ソリューション エクスプローラー] ウィンドウで、[プロジェクト] を右クリックし、[NuGet パッケージの管理] を選択します。
 2. [参照] タブを選択し、**パッケージ ソース**として [nuget.org] を選択します。
-3. **検索** テキスト ボックスに「Esri」と入力します。ArcGIS Maps SDK for .NET がサポートするさまざまなフレームワークが表示されます。
+3. **検索** テキスト ボックスに「Esri.ArcGISRuntime」と入力します。ArcGIS Maps SDK for .NET がサポートするさまざまなフレームワークが表示されます。
 
     <img src="https://apps.esrij.com/arcgis-dev/guide/img/install-dotnet/nuget-package-manager.png" width="650px">
 
@@ -38,13 +38,13 @@ ArcGIS Maps SDK for .NET NuGet パッケージは、NuGet.org でホストされ
 
 {{< callout type = "info">}}
 
-WPF、WinUI、.NET MAUI プロジェクト テンプレートには、Visual Studio 17.8 以降が必要です。Visual Studio for Mac はサポートされなくなりました。Windows では Visual Studio からテンプレートを使用して ArcGIS Maps SDK for .NET アプリを作成できます。MacOS では、コマンド ライン インターフェイスからテンプレートを使用してアプリを作成します。
+WPF、WinUI、.NET MAUI プロジェクト テンプレートには、Visual Studio 18.0 以降が必要です。
 
 {{< /callout >}}
 
 #### 拡張機能のインストール
 
-Visual Studio（Windows）用の ArcGIS Maps SDK for .NET プロジェクト テンプレート 拡張機能は、Android、iOS、および Windows 用のアプリケーション プロジェクト テンプレートを提供します。プロジェクト テンプレートは、各プラットフォームに適した NuGet パッケージを参照し、Model-View-ViewModel（MVVM）デザイン パターンを使用します。拡張機能の使用方法の詳細については、Microsoft のドキュメントの [Visual Studio の機能拡張を管理する](https://docs.microsoft.com/ja-jp/visualstudio/ide/finding-and-using-visual-studio-extensions) のトピックを参照してください。
+Visual Studio（Windows）用の ArcGIS Maps SDK for .NET プロジェクト テンプレート 拡張機能は、Android、iOS、および Windows 用のアプリケーション プロジェクト テンプレートを提供します。プロジェクト テンプレートは、各プラットフォームに適した NuGet パッケージを参照し、Model-View-ViewModel（MVVM）デザイン パターンを使用します。拡張機能の使用方法の詳細については、Microsoft のドキュメントの [Visual Studio の機能拡張を管理する](https://docs.microsoft.com/ja-jp/visualstudio/ide/finding-and-using-visual-studio-extensions)のトピックを参照してください。
 
 {{< callout type = "info">}}
 
@@ -68,7 +68,7 @@ Visual Studio（Windows）用の ArcGIS Maps SDK for .NET プロジェクト テ
 
 {{< callout type = "important">}}
 
-<b>ArcGIS Maps SDK App, Packaged (WinUI 3 in Desktop)</b> テンプレートでは、[Single-project MSIX Packaging Tools for VS 2022](https://marketplace.visualstudio.com/items?itemName=ProjectReunion.MicrosoftSingleProjectMSIXPackagingToolsDev17) もインストールされている必要があります。
+<b>ArcGIS Maps SDK App, Packaged (WinUI 3 in Desktop)</b> テンプレートでは、[Single-project MSIX Packaging Tools for VS 2022-26](https://marketplace.visualstudio.com/items?itemName=ProjectReunion.MicrosoftSingleProjectMSIXPackagingToolsDev17) もインストールされている必要があります。
 
 {{< /callout >}}
 

@@ -75,10 +75,10 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
 
 1. __ライセンス キーを使用した認証__
     * ArcGIS Native Apps Lite のライセンス キーを取得する必要があります
-    * ライセンス キーの取得方法は [Lite のライセンス キーの取得](#lite-のライセンス-キーの取得)をご参照ください
+    * ライセンス キーの取得方法は [Lite のライセンス キーの取得](#lite-ライセンス-キーの取得)をご参照ください
     * 認証の方法は、[ライセンス キーを使用した認証](#ライセンス-キーを使用した認証)をご参照ください
 
-2. __ArcGIS Online /Portal for ArcGIS へのログインによる認証__
+2. __ArcGIS Online / Portal for ArcGIS へのログインによる認証__
     * アプリケーションを使用するユーザーごとに ArcGIS Online 組織向けプラン/Portal for ArcGIS の指定ユーザー アカウント（ArcGIS Native Apps Lite ライセンス レベルを保有する）が必要です
     * アプリケーションが少なくとも 30 日に 1 回は ArcGIS Online 組織向けプラン/Portal for ArcGIS へログインする必要があります
     * 認証の手順は、[指定ユーザー アカウントを使用した認証](#指定ユーザー-アカウントを使用した認証)をご参照ください
@@ -102,7 +102,7 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
     * ArcGIS Native Apps の配布パックの購入については [ESRIジャパン](https://www.esrij.com/form/inquiry/)にお問合せください。ArcGIS Native Apps の配布パックをご購入頂いた場合、ESRIジャパンよりライセンス キーをメールにてお送りします。
     * 認証の手順は、[ライセンス キーを使用した認証](#ライセンス-キーを使用した認証)をご参照ください
 
-2. __ArcGIS Online /Portal for ArcGIS へのログインによる認証__<br>
+2. __ArcGIS Online / Portal for ArcGIS へのログインによる認証__<br>
     * アプリケーションを使用するユーザーごとに ArcGIS Online 組織向けプラン/Portal for ArcGIS の指定ユーザー アカウント（ArcGIS Native Apps Standard ライセンス レベルを保有する）が必要です
     * アプリケーションが少なくとも 30 日に 1 回は ArcGIS Online 組織向けプラン/Portal for ArcGIS へログインする必要があります
     * 認証の手順は、[指定ユーザー アカウントを使用した認証](#指定ユーザー-アカウントを使用した認証)をご参照ください
@@ -114,7 +114,7 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
     * ArcGIS Native Apps の配布パックの購入については [ESRIジャパン](https://www.esrij.com/form/inquiry/)にお問合せください。ArcGIS Native Apps の配布パックをご購入頂いた場合、ESRIジャパンよりライセンス キーをメールにてお送りします。
     * 認証の手順は、[ライセンス キーを使用した認証](#ライセンス-キーを使用した認証)をご参照ください
 
-2. __ArcGIS Online /Portal for ArcGIS へのログインによる認証__<br>
+2. __ArcGIS Online / Portal for ArcGIS へのログインによる認証__<br>
     * アプリケーションを使用するユーザーごとに ArcGIS Online 組織向けプラン/Portal for ArcGIS の指定ユーザー アカウント（ArcGIS Native Apps Advanced ライセンス レベルを保有する）が必要です
     * アプリケーションが少なくとも 30 日に 1 回は ArcGIS Online 組織向けプラン/Portal for ArcGIS へログインする必要があります
     * 認証の手順は、[指定ユーザー アカウントを使用した認証](#指定ユーザー-アカウントを使用した認証)をご参照ください
@@ -126,7 +126,7 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
     * ArcGIS Native Apps の配布パックの購入については [ESRIジャパン](https://www.esrij.com/form/inquiry/)にお問合せください。ArcGIS Native Apps の配布パックをご購入頂いた場合、ESRIジャパンよりライセンス キーをメールにてお送りします。
     * 認証の手順は、[ライセンス キーを使用した認証](#ライセンス-キーを使用した認証)をご参照ください
 
-2. __ArcGIS Online /Portal for ArcGIS へのログインによる認証__<br>
+2. __ArcGIS Online / Portal for ArcGIS へのログインによる認証__<br>
     * アプリケーションを使用するユーザーごとに ArcGIS Online 組織向けプラン/Portal for ArcGIS の指定ユーザー アカウント（ArcGIS Native Apps Analysis アドオン ライセンスを割り当てられた）が必要です
     * アプリケーションが少なくとも 30 日に 1 回は ArcGIS Online 組織向けプラン/Portal for ArcGIS へログインする必要があります
     * 認証の手順は、[指定ユーザー アカウントを使用した認証](#指定ユーザー-アカウントを使用した認証)をご参照ください
@@ -150,29 +150,40 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
 
 ### ライセンス キーを使用した認証
 
-取得したライセンス キーを利用して、アプリケーションを認証することができます。
+ライセンス キーを使用するには、アプリケーション開発中にコードを追加してライセンス レベルを設定し、ライセンス キーをアプリケーションに組み込む必要があります。
 
-アプリケーションのコードにおいて SDK の機能が呼び出される前に、以下のコードを使用して配布パックのライセンス キーを設定します。
+1. コード内で、SDK の機能が使用される前に実行される箇所を見つけます。
+2. [`ArcGISRuntimeEnvironment`](https://developers.arcgis.com/net/api-reference/api/netwin/Esri.ArcGISRuntime/Esri.ArcGISRuntime.ArcGISRuntimeEnvironment.html) シングルトン オブジェクトの [`SetLicense()`](https://developers.arcgis.com/net/api-reference/api/netwin/Esri.ArcGISRuntime/Esri.ArcGISRuntime.ArcGISRuntimeEnvironment.SetLicense.html) メソッドを呼び出し、ライセンス キーと必要に応じて拡張ライセンスを使用してアプリにライセンスを付与します。
+
+次の例は、拡張機能なしのライセンス文字列を設定する方法を示しています。
 
 ```csharp
 // 取得したライセンス文字列でアプリのライセンスを設定します
-string licenseKey = "nativelite,3000,rud#########,day-month-year,####################";
-ArcGISRuntimeEnvironment.SetLicense(licenseKey);
+try {
+    string licenseKey = "nativelite,3000,rud#########,day-month-year,####################";
+    ArcGISRuntimeEnvironment.SetLicense(licenseKey);
+}
+catch (Exception ex)
+{
+    // TODO: handle exceptions
+    Console.WriteLine("Exception while licensing:" + ex);
+}
 ```
 
-Analysis Extension ライセンスを認証する場合は以下のコードを使用します。
+Extension ライセンスを認証する場合は以下のコードを使用します。
 
 ```csharp
 // 基本ライセンスとエクステンション ライセンスのリストを設定します
 string licenseKey = "nativelite,3000,rud#########,day-month-year,####################";
 string[] extensions = { "nativeanalysis,3000,rud#########,day-month-year,####################" };
+
 Esri.ArcGISRuntime.ArcGISRuntimeEnvironment.SetLicense(licenseKey, extensions);
 ```
 
 
 ### 指定ユーザー アカウントを使用した認証
 
- アプリケーションの実行時に、アプリケーションを利用するユーザーが保有する ArcGIS Online 組織向けプランもしくは Portal for ArcGIS の指定ユーザー アカウントを使用して ArcGIS Online /Portal for ArcGIS にログインすることで、ライセンスを取得することができます。
+ アプリケーションの実行時に、アプリケーションを利用するユーザーが保有する ArcGIS Online 組織向けプランもしくは Portal for ArcGIS の指定ユーザー アカウントを使用して ArcGIS Online / Portal for ArcGIS にログインすることで、ライセンスを取得することができます。
 
 アプリケーションのコードにおいて SDK の機能が呼び出される前に、ライセンスを取得・設定します。以下のコードは、ArcGIS Online の指定ユーザーのライセンスを取得する方法を示しています。コードの前半で、ArcGIS Online ポータルを登録し、チャレンジ ハンドラーと OAuth 認証ハンドラーを設定することによって、[`AuthenticationManager`](https://developers.arcgis.com/net/api-reference/api/netwin/Esri.ArcGISRuntime/Esri.ArcGISRuntime.Security.AuthenticationManager.html) を構成します。
 
@@ -206,10 +217,10 @@ catch (Exception ex)
     Console.WriteLine("ライセンス認証中の例外:" + ex);
 }
 ```
-{{<callout>}}
+{{ < callout > }}
 ライセンスのエクステンション：
 メンバーのライセンス情報にエクステンションが含まれている場合、アプリが自動的にそのエクステンションを使用できるようライセンスが付与されます。
-{{</callout>}}
+{{ </ callout > }}
 
 ライセンス情報をローカル ストレージに保存した場合、保存したライセンス情報を使用して、オフライン環境でアプリを起動してライセンスを取得できます。ストレージからライセンスを取得し、アプリを認証します。
 

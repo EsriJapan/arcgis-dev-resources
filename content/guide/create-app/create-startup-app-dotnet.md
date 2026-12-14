@@ -19,7 +19,7 @@ aliases = ["/create-startup-app-dotnet/","/tips/dotnet/create-app/"]
 
 {{< callout >}}
 
-このチュートリアルのトピックの背景情報については、[Mapping API and location services guide](https://developers.arcgis.com/documentation/mapping-apis-and-services/) の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
+このチュートリアルのトピックの詳細情報については、[Mapping API and location services guide](https://developers.arcgis.com/documentation/mapping-apis-and-services/) の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
 
 {{< /callout >}}
 
@@ -118,14 +118,14 @@ ArcGIS Maps SDK for .NET は、Windows Presentation Framework (WPF)、Windows UI
      * プロジェクト名: `DisplayAMap`
      * 場所: `任意のフォルダーを選択`
     * [次へ] をクリックします。
-        * フレームワークで `.NET 8.0 (長期的なサポート)` を選択します。
+        * フレームワークで `.NET 10.0 (長期的なサポート)` を選択します。
    * [作成] をクリックしてプロジェクトを作成します。
 
 Visual Studio for Windows で開発する場合、ArcGIS Maps SDK for .NET には、サポートされる .NET プラットフォームごとにプロジェクト テンプレート セットが用意されています。これらのテンプレートは、Model-View-ViewModel（MVVM）デザイン パターンに従っています。ArcGIS Maps SDK for .NET Visual Studio Extension をインストールして、テンプレートを Visual Studio に追加します（Windows のみ）。詳細については、[インストールとセットアップ](../../../tips/dotnet/install-dotnet/)を参照してください。
 
 {{< callout >}}
 
-このチュートリアルの手順は、WPF for .NET（Visual Studio 2022 以降が必要）を使用してアプリケーションを作成することに特化しています。サポートされている他の .NET プラットフォームでアプリを完成させるには、ArcGIS Maps SDK for .NET プロジェクト テンプレートの 1 つからプロジェクトを作成できます。Visual Studio テンプレートの 1 つから開始する場合、ガイドに記載されているコードとプロジェクトに含まれるコードにいくつかの違いがあることがあります。
+このチュートリアルの手順は、WPF for .NET（Visual Studio 2026 以降が必要）を使用してアプリケーションを作成することに特化しています。サポートされている他の .NET プラットフォームでアプリを完成させるには、ArcGIS Maps SDK for .NET プロジェクト テンプレートの 1 つからプロジェクトを作成できます。Visual Studio テンプレートの 1 つから開始する場合、ガイドに記載されているコードとプロジェクトに含まれるコードにいくつかの違いがあることがあります。
 
 {{< /callout >}}
 
@@ -400,13 +400,13 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
 
             namespace UserAuth
             {
-            
+
                 internal static class ArcGISLoginPrompt
                 {
                     private const string ArcGISOnlineUrl = "https://www.arcgis.com/sharing/rest";
                     // Specify the Client ID and Redirect URL to use with OAuth authentication.
                     // See the instructions here for creating OAuth app settings:
-                    // https://developers.arcgis.com/documentation/security-and-authentication/user-authentication/tutorials/           create-oauth-credentials-user-auth/
+                    // https://developers.arcgis.com/documentation/authentication/user-authentication/tutorials/create-oauth-credentials-user-auth/
 
                     private const string AppClientId = "YOUR_CLIENT_ID";
                     private const string OAuthRedirectUrl = "YOUR_REDIRECT_URL";
@@ -454,7 +454,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
                         private Window? _authWindow;
 
                         // Use a TaskCompletionSource to track the completion of the authorization.
-                        private TaskCompletionSource<IDictionary<string, string>> _tcs;
+                        private TaskCompletionSource<IDictionary<string, string>> _tcs = null!;
 
                         // URL for the authorization callback result (the redirect URI configured for your application).
                         private string _callbackUrl = "";
@@ -462,7 +462,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
                         // URL that handles the OAuth request.
                         private string? _authorizeUrl;
 
-                        // Function to handle authorization requests, takes the URIs for the secured service, the authorization endpoint, and           the redirect URI.
+                        // Function to handle authorization requests, takes the URIs for the secured service, the authorization endpoint, and the redirect URI.
                         public Task<IDictionary<string, string>> LoginAsync(OAuthLoginParameters parameters)
                         {
                             if (_tcs != null && !_tcs.Task.IsCompleted)
