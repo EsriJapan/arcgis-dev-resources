@@ -16,7 +16,7 @@ ArcGIS Maps の機能を .NET アプリケーションに組み込むには、1 
 
 ArcGIS Maps SDK for .NET NuGet パッケージは、NuGet.org でホストされています。NuGet を使用して Visual Studio でパッケージを使用するには、Microsoft のドキュメントにある [Visual Studio にパッケージをインストールして使用する (Windows)](https://learn.microsoft.com/ja-jp/nuget/quickstart/install-and-use-a-package-in-visual-studio) または [Visual Studio Code での NuGet の使用](https://code.visualstudio.com/docs/csharp/package-management) を参照してください。
 
-たとえば、Windows の Visual Studio で ArcGIS Maps SDK for.NET への参照を追加するには、次の手順に従います。
+たとえば、Windows の Visual Studio で ArcGIS Maps SDK for .NET への参照を追加するには、次の手順に従います。
 
 1. [Visual Studio ソリューション エクスプローラー] ウィンドウで、[プロジェクト] を右クリックし、[NuGet パッケージの管理] を選択します。
 2. [参照] タブを選択し、**パッケージ ソース**として [nuget.org] を選択します。
@@ -73,7 +73,7 @@ Visual Studio（Windows）用の ArcGIS Maps SDK for .NET プロジェクト テ
 {{< /callout >}}
 
 
-#### Nuget パッケージからインストールする
+#### NuGet パッケージからインストールする
 
 [nuget.org](https://www.nuget.org/packages/Esri.ArcGISRuntime.ProjectTemplates/) で公開されている `Esri.ArcGISRuntime.ProjectTemplates` NuGet パッケージは .NET MAUI（iOS、Android、WinUI）、WPF、および WinUI 用のアプリケーション プロジェクト テンプレートを提供します。
 
@@ -83,12 +83,12 @@ Visual Studio（Windows）用の ArcGIS Maps SDK for .NET プロジェクト テ
 
 2. 以下のコマンドを使用して、新しいテンプレートをインストールします。
 
-    ```csharp
-    dotnet new --install Esri.ArcGISRuntime.ProjectTemplates
+    ```shell
+    dotnet new install Esri.ArcGISRuntime.ProjectTemplates
     ```
 
-3. テンプレートがインストールされたら、Visual Studio を開き、ArcGIS Maps SDK .NET MAUI App の新しくインストールした .NET MAUI テンプレートを選択します。または、次のコマンドを使用して、新しい ArcGIS Maps SDK .NET MAUI App を作成します。
-    ```csharp
+3. テンプレートがインストールされたら、Visual Studio を開き、ArcGIS Maps SDK .NET MAUI App の新しくインストールした .NET MAUI テンプレートを選択します。または、次のコマンドを使用して、新しい ArcGIS Maps SDK for .NET MAUI App を作成します。
+    ```shell
     dotnet new mauimap
     ```
 
@@ -112,7 +112,7 @@ ArcGIS Maps SDK for Local Server は非推奨です。詳細は [サポート終
 
 ### 追加のデータ
 #### 投影エンジン データ
-測地系変換は、ある空間基準から別の空間基準へジオメトリーを投影する際に、2つの空間基準の基礎となる測地系に違いがある場合に使用されます。測地系変換は、数学的に定義する（方程式ベースの変換）ことも、外部のサポート ファイルに依存する（グリッドベースの変換）ことも可能です。アプリでグリッドベースの変換を使用する場合、投影エンジン ファイルが存在する必要があります。API は、必要なファイルがローカルのファイルシステムで利用可能かどうかを検出することができます。投影エンジン ファイルが無い状態で変換をしようとすると、エラーが発生します。API は、必要なファイルがローカル ファイル システムで利用可能かどうかを検出できます。
+測地系変換は、ある空間基準から別の空間基準へジオメトリーを投影する際に、2つの空間基準の基礎となる測地系に違いがある場合に使用されます。測地系変換は、数学的に定義する（方程式ベースの変換）ことも、外部のサポート ファイルに依存する（グリッドベースの変換）ことも可能です。アプリでグリッドベースの変換を使用する場合、投影エンジン ファイルが存在する必要があります。API は、必要なファイルがローカルのファイルシステムで利用可能かどうかを検出することができます。投影エンジン ファイルが無い状態で変換をしようとすると、エラーが発生します。
 
 [グリッドベースの変換](https://developers.arcgis.com/net/geometry-and-spatial-reference/spatial-reference/#projection-engine-grid-based-transformation-data-files)を使用している場合は、ダウンロード ページからサポートする [Projection Engine ファイル](https://developers.arcgis.com/net/downloads/#projection-engine-data)をダウンロードしてください。座標系、投影法、測地系変換の操作の詳細については、[Spatial references](https://developers.arcgis.com/net/geometry-and-spatial-reference/spatial-reference/) のトピックを参照してください。
 
@@ -129,7 +129,7 @@ ENC データの操作の詳細については、[Display electronic navigationa
 
 {{< callout type = "important">}}
 
-このリリースでは、WPF、WinUI、.NET MAUI プロジェクト テンプレートには Visual Studio 17.8 以降が必要です。
+このリリースでは、WPF、WinUI、.NET MAUI プロジェクト テンプレートには Visual Studio 18.0 以降が必要です。
 
 {{< /callout >}}
 
@@ -138,7 +138,7 @@ ENC データの操作の詳細については、[Display electronic navigationa
 
 1. 開発マシンからアクセスできる場所にファイルを保存します。
 2. ダウンロードした Visual Studio 拡張機能をインストールするには、.vsix ファイルをダブルクリックします (またはファイルを選択して <b>Enter</b> キーを押します)。
-3. 複数のバージョンの Visual Studio がインストールされている場合、VSIX インストーラー ダイアログには、拡張機能をインストールするために使用できる Visual Studio 製品 (Visual Studio Enterprise 2022 など) のリストが表示されます。 ターゲットの Visual Studio インスタンスを選択し、ライセンス条項を確認して [インストール] を選択します。
+3. 複数のバージョンの Visual Studio がインストールされている場合、VSIX インストーラー ダイアログには、拡張機能をインストールするために使用できる Visual Studio 製品のリストが表示されます。 ターゲットの Visual Studio インスタンスを選択し、ライセンス条項を確認して [インストール] を選択します。
 
     <img src="https://apps.esrij.com/arcgis-dev/guide/img/install-dotnet/vsix-installer-dialog-v200.png" width="450px">
 

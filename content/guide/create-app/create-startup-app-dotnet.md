@@ -19,7 +19,7 @@ aliases = ["/create-startup-app-dotnet/","/tips/dotnet/create-app/"]
 
 {{< callout >}}
 
-このチュートリアルのトピックの詳細情報については、[Mapping API and location services guide](https://developers.arcgis.com/documentation/mapping-apis-and-services/) の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
+このチュートリアルのトピックの詳細情報については、[Mapping API and location services guide](https://developers.arcgis.com/documentation/mapping-and-location-services/) の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
 
 {{< /callout >}}
 
@@ -240,7 +240,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
 
     ```csharp {filename = "MapViewModel.cs"}
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -265,8 +265,8 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
     縮尺は、視点を設定する上で欠かせない要素です。縮尺によって、地図をどの程度の拡大率で表示するかが決まります。縮尺とは、地図上の寸法と実世界の寸法の比率のことです。この[変換ツール](https://developers.arcgis.com/documentation/mapping-and-location-services/reference/zoom-levels-and-scale/#conversion-tool)を使って、ズームレベルと縮尺の関係を確かめ、両者の関連性について詳しく学びましょう。
 
     ```csharp {filename = "MapViewModel.cs"}
-        private Map _map;
-        public Map Map
+        private Map? _map;
+        public Map? Map
         {
             get { return _map; }
             set
@@ -314,7 +314,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
         // 追加終了
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -625,7 +625,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
             }
             ```
 
-   5. クライアント ID (`AppClientId`) とリダイレクト URL (`OAuthRedirectUri`)の値を追加します。これらは、[認証の設定](#認証の設定)ステップで作成したユーザー認証設定です。
+   5. クライアント ID (`AppClientId`) とリダイレクト URL (`OAuthRedirectUrl`)の値を追加します。これらは、[認証の設定](#認証の設定)ステップで作成したユーザー認証設定です。
 
             ```csharp {filename = "ArcGISLoginPrompt.cs"}
             internal static class ArcGISLoginPrompt
@@ -633,7 +633,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
                     private const string ArcGISOnlineUrl = "https://www.arcgis.com/sharing/rest";
                     // Specify the Client ID and Redirect URL to use with OAuth authentication.
                     // See the instructions here for creating OAuth app settings:
-                    // https://developers.arcgis.com/documentation/security-and-authentication/user-authentication/tutorials/create-oauth-credentials-user-auth/
+                    // https://developers.arcgis.com/documentation/authentication/user-authentication/tutorials/create-oauth-credentials-user-auth/
 
                     // 更新開始
                     private const string AppClientId = "YOUR_CLIENT_ID";
@@ -718,7 +718,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
 
     <Grid>
     <!--追加開始-->
-        <esri:MapView x:Name="MainMapView" Map="{Binding Map, Source={StaticResource MapViewModel}}" />
+        <esri:MapView x:Name="MyMapView" Map="{Binding Map, Source={StaticResource MapViewModel}}" />
     <!--追加終了-->
     </Grid>
     ```
@@ -727,7 +727,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
 
 [デバッグ] メニュー > [デバッグの開始] をクリックして (またはキーボードの <b>\<F5></b> キーを押して) アプリを実行します。アプリでユーザー認証を使用している場合は、プロンプトが表示されたら ArcGIS Online の認証情報を入力してください。
 
-富士山を中心に、地形図ベースマップ レイヤーが追加されたマップが表示されます。マップ ビュー上でマウス ホイールをダブルクリック、ドラッグ、およびスクロールして、マップを操作します。
+富士山を中心に、地形図ベースマップ レイヤーが追加されたマップが表示されます。マップ ビューをダブルクリック、ドラッグ、マウス ホイールをスクロールして、マップを操作します。
 
 ## Web マップを表示する
 「[Web マップの作成](../../services/create-webmap/)」のガイドで Web マップを作成している場合は、作成した Web マップも基本的に同じステップで表示できます。
@@ -817,7 +817,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
 
     {{<tab name="ユーザー認証">}}
    1. Visual Studio の**ソリューション エクスプローラー**から `ArcGISLoginPrompt.cs` ファイルを開きます。
-   2. クライアント ID (`OAuthClientID`) とリダイレクト URL (`OAuthRedirectUri`) の値を設定します。これらは[認証の設定](#認証の設定)で作成したユーザー認証設定です。
+   2. クライアント ID (`OAuthClientID`) とリダイレクト URL (`OAuthRedirectUrl`) の値を設定します。これらは[認証の設定](#認証の設定)で作成したユーザー認証設定です。
 
             ```csharp {filename = "ArcGISLoginPrompt.cs"}
                 internal static class ArcGISLoginPrompt
@@ -825,7 +825,7 @@ MVVM で設計された ArcGIS アプリでは、通常、マップ ビューま
                     private const string ArcGISOnlineUrl = "https://www.arcgis.com/sharing/rest";
                     // Specify the Client ID and Redirect URL to use with OAuth authentication.
                     // See the instructions here for creating OAuth app settings:
-                    // https://developers.arcgis.com/documentation/security-and-authentication/user-authentication/tutorials/create-oauth-credentials-user-auth/
+                    // https://developers.arcgis.com/documentation/authentication/user-authentication/tutorials/create-oauth-credentials-user-auth/
 
                     private const string AppClientId = "YOUR_CLIENT_ID";
                     private const string OAuthRedirectUrl = "YOUR_REDIRECT_URL";
