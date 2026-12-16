@@ -139,18 +139,19 @@ ArcGIS Native Apps Lite のライセンス キーを My Esri のダッシュボ�
 
 ### ライセンス キーを使用した認証
 
-取得したライセンス キーを利用して、アプリケーションを認証することができます。
+ライセンス文字列を使用するには、アプリケーション開発中にコードを追加してライセンス レベルを設定し、ライセンス文字列をアプリケーションに組み込む必要があります。
 
-アプリケーションのコードにおいて SDK の機能が呼び出される前に、以下のコードを使用して配布パックのライセンス キーを設定します。
+1. コード内で、SDK の機能が使用される前に実行される箇所を見つけてください。
+2. `[ArcGISEnvironment](https://developers.arcgis.com/flutter/api-reference/reference/arcgis_maps/ArcGISEnvironment-class.html)` シングルトン オブジェクトの `[setlicense(from:)](https://developers.arcgis.com/swift/api-reference/documentation/arcgis/arcgisenvironment/setlicense(from:)/)` メソッドを呼び出し、ライセンス キーと必要に応じて拡張ライセンスを使用してアプリにライセンスを付与します。
 
 ```swift
-// 取得したライセンス文字列でアプリのライセンスを設定します
+// 取得したライセンス キーでアプリのライセンスを設定します
 guard let licenseKey = LicenseKey("nativelite,3000,rud#########,day-month-year,####################") else { return }
 do {
-  let result = try ArcGISEnvironment.setLicense(with: licenseKey)
-  print("License Result : \(result.licenseStatus)")
+    let result = try ArcGISEnvironment.setLicense(with: licenseKey)
+    print("License Result : \(result.licenseStatus)")
 } catch {
-  print(error)
+    print(error)
 }
 ```
 
@@ -158,17 +159,18 @@ Extension ライセンスを認証する場合は以下のコードを使用し�
 
 ```swift
 // 基本ライセンスとエクステンション ライセンスのリストを設定します
-let licenseKey = LicenseKey("nativelite,3000,rud#########,day-month-year,####################")!
+let licenseKey = LicenseKey("nativeadvanced,3000,rud#########,day-month-year,####################")!
 let extensions = [
-  LicenseKey("nativeanalyst,3000,rud#########,day-month-year,####################")!
+    LicenseKey("nativesmpna,3000,rud#########,day-month-year,####################")!,
+    LicenseKey("nativesmpla,3000,rud#########,day-month-year,####################")!
 ]
 do {
-  let result = try ArcGISEnvironment.setLicense(
-    with: licenseKey,
-    extensions: extensions
-  )
+    result = try ArcGISEnvironment.setLicense(
+        with: licenseKey,
+        extensions: extensions
+    )
 } catch {
-  print(error)
+    print(error)
 }
 ```
 

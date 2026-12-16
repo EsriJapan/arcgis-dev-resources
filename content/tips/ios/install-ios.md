@@ -12,7 +12,7 @@ aliases = ["install-ios-200.x"]
 ## Swift Package Manager
 Swift Package Manager を使用して Xcode プロジェクトに簡単に統合できます。
 
-Xcode 26 での手順
+Xcode 27 での手順
 1. Xcode プロジェクトを開きます。メニューバーで、[File] > [Add Package Dependencies...] を選択します。
 
     <img src="https://apps.esrij.com/arcgis-dev/guide/img/install-ios/swiftpm-xcode26.png" width="650px">
