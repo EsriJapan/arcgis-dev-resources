@@ -19,7 +19,7 @@ aliases = ["/create-startup-app-ios/","/tips/ios/create-app/"]
 
 {{< callout >}}
 
-このチュートリアルのトピックの背景情報については、[Mapping API and location services](https://developers.arcgis.com/documentation/mapping-apis-and-services/) guide の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
+このチュートリアルのトピックの背景情報については、[Mapping API and location services](https://developers.arcgis.com/documentation/mapping-and-location-services/) guide の [Maps (2D)](https://developers.arcgis.com/documentation/mapping-apis-and-services/maps/maps-2d/) と [ベースマップ](../../../basemaps/) を参照してください。
 
 {{< /callout >}}
 
@@ -27,7 +27,7 @@ aliases = ["/create-startup-app-ios/","/tips/ios/create-app/"]
 
 このチュートリアルを実施するには、以下が必要です。
 
-1. API キーにアクセスするための ArcGIS 開発者アカウント。アカウントをお持ちでない場合は、[サインアップ](https://location.arcgis.com/sign-up/)（無料）してください。アカウントの作成方法は「[開発者アカウントの作成](../../get-dev-account/)」をご覧ください。
+1. API キーにアクセスするための ArcGIS 開発者アカウント、または ArcGIS Online アカウント。アカウントをお持ちでない場合は、[サインアップ](https://location.arcgis.com/sign-up/)（無料）してください。アカウントの作成方法は「[開発者アカウントの作成](../../get-dev-account/)」をご覧ください。
 2. 開発環境が[システム要件](https://developers.arcgis.com/swift/reference/system-requirements/)を満たしていることを確認します。
 
 ## 認証の設定
@@ -90,7 +90,7 @@ aliases = ["/create-startup-app-ios/","/tips/ios/create-app/"]
 ## オプション 1:コードを開発する
 ### 新しいアプリを作成する
 
-始めるには、Xcode を使って iOS アプリを作成し、API を参照するように設定する。
+始めるには、Xcode を使って iOS アプリを作成し、API を参照するように設定します。
 
 1. **Xcode** を開き、**メニュー バー**から [File] > [New] > [Project] をクリックします。
 
@@ -127,7 +127,7 @@ aliases = ["/create-startup-app-ios/","/tips/ios/create-app/"]
 
 ### 開発者認証情報を設定する
 
-アプリのユーザーが ArcGIS Location Services にアクセスできるようにするには、[認証の設定](https://esrijapan.github.io/arcgis-dev-resources/guide/create-app/create-startup-app-ios/#認証の設定) ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。
+アプリのユーザーが ArcGIS Location Services にアクセスできるようにするには、[認証の設定](#認証の設定) ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。
 
 {{<tabs items = "API キー認証, ユーザー認証">}}
     {{<tab>}}
@@ -163,9 +163,9 @@ aliases = ["/create-startup-app-ios/","/tips/ios/create-app/"]
 
     `Authenticator` toolkit コンポーネントを使用して OAuth 認証情報を管理し、[`ArcGISEnvironment`](https://developers.arcgis.com/swift/api-reference/documentation/arcgis/arcgisenvironment/) に渡します。
 
-   1. 以下の[手順](https://developers.arcgis.com/swift/toolkit/#swift-package-manager)に従って、ArcGIS Maps SDK for Swift Toolkit パッケージをアプリケーションに追加します。
+   3. 以下の[手順](https://developers.arcgis.com/swift/toolkit/#swift-package-manager)に従って、ArcGIS Maps SDK for Swift Toolkit パッケージをアプリケーションに追加します。
 
-   2. **Project Navigator** で、[MainApp.swift] をクリックします。
+   4. **Project Navigator** で、[MainApp.swift] をクリックします。
 
             - コードに `import ArcGISToolkit` を追加します。
             - `MainApp` 構造体で `Authenticator` ツールキット コンポーネントを宣言し、初期化します。
@@ -281,7 +281,8 @@ ArcGIS Enterprise ユーザーは、ArcGIS Location ベースマップ スタイ
     
         @State private var map = {
             //ベースマップのラベルを日本語で表示します。
-            let bsp = BasemapStyleParameters(language:BasemapStyleLanguage.specific(Locale(languageCode: "ja")))
+            let bsp = BasemapStyleParameters(language: BasemapStyleLanguage.specific(Locale.Language(identifier: "ja")))
+ 
             let map = Map(basemap:Basemap(style:.arcGISTopographic,parameters: bsp))
 
             // 追加開始
@@ -362,14 +363,14 @@ ArcGIS Enterprise ユーザーは、ArcGIS Location ベースマップ スタイ
 
 ### ソリューションに開発者認証情報を設定する
 
-アプリのユーザが ArcGIS 位置情報サービスにアクセスできるようにするには、[認証の設定](#認証の設定)ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。
+アプリのユーザーが ArcGIS 位置情報サービスにアクセスできるようにするには、[認証の設定](#認証の設定)ステップで作成した開発者認証情報を使用して、リソースへの要求を認証します。
 
 {{<tabs items = "API キー認証, ユーザー認証">}}
     {{<tab>}}
     API キー アクセス トークンを [`ArcGISEnvironment`](https://developers.arcgis.com/swift/api-reference/documentation/arcgis/arcgisenvironment/) に渡します。
 
    1. **Project Navigator** で、[MainApp.swift] をクリックします。
-   2. `AuthenticationMode` を `.apiKey` に設定する。
+   2. `AuthenticationMode` を `.apiKey` に設定します。
 
             ```swift {filename = "MainApp.swift"}
             // Change the `AuthenticationMode` to `.apiKey` if your application uses API key authentication.
@@ -402,10 +403,10 @@ ArcGIS Enterprise ユーザーは、ArcGIS Location ベースマップ スタイ
 
     {{<tab>}}
 
-    `Authenticator` toolkit コンポーネントを使用して OAuth 認証情報を管理し、[`ArcGISEnvironment`](https://developers.arcgis.com/swift/api-reference/documentation/arcgis/arcgisenvironment/) に渡します。
+    `Authenticator` ツールキット コンポーネントを使用して OAuth 認証情報を管理し、[`ArcGISEnvironment`](https://developers.arcgis.com/swift/api-reference/documentation/arcgis/arcgisenvironment/) に渡します。
 
-   1. **Project Navigator** で、[MainApp.swift] をクリックします。
-   2. `AuthenticationMode` を `.user` に設定します。
+   4. **Project Navigator** で、[MainApp.swift] をクリックします。
+   5. `AuthenticationMode` を `.user` に設定します。
 
             ```swift {filename = "MainApp.swift"}
             // Change the `AuthenticationMode` to `.user` if your application uses OAuth credentials.
@@ -415,7 +416,7 @@ ArcGIS Enterprise ユーザーは、ArcGIS Location ベースマップ スタイ
                 // 追加終了
             ```
 
-   3. `portalURL`、`clientID`、`redirectURL` の値を設定します。
+   6. `portalURL`、`clientID`、`redirectURL` の値を設定します。
 
             ```swift {filename = "MainApp.swift"}
             // Setup an `Authenticator` with OAuth configuration if your application uses OAuth credentials.
