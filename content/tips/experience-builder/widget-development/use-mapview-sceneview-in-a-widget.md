@@ -19,16 +19,16 @@ aliases = ["/use-mapview-sceneview-in-a-widget/"]
 
 ## 変更点
 
-[ArcGIS Maps SDK for JavaScript](https://www.esrij.com/products/arcgis-maps-sdk-for-javascript/) は、多くのマップ UI シナリオにおいてウィジェット構築モデルを非推奨としました。Experience Builder は、コンポーネント API モデルに準拠するようになりました。
+[ArcGIS Maps SDK for JavaScript](https://www.esrij.com/products/arcgis-maps-sdk-for-javascript/) は、多くのマップ UI シナリオにおいてウィジェット構築モデルが非推奨となりました。Experience Builder は、コンポーネント API モデルに準拠するようになりました。
 
 - 以前のパターン: `new MapView()` および `new SceneView()`。
 - 現在のパターン: `arcgis-map` および `arcgis-scene`。これらは `JimuMapView` などの Experience Builder のマップ抽象化を通じて公開されます。
 
 ほとんどの Experience Builder ウィジェットにおいて、これは次のことを意味します。
 
-- マップ ビューまたはシーン ビューを直接作成しないこと
-- Map ウィジェットによって作成・管理される、アクティブな `JimuMapView` を選択して利用すること
-- ArcGIS マップ コンポーネントを使用し、`referenceElement` を `JimuMapView` のマップ コンポーネント要素に設定すること
+- マップ ビューまたはシーン ビューを直接作成しないでください。
+- Map ウィジェットによって作成・管理される、アクティブな `JimuMapView` を選択して使用してください。
+- ArcGIS マップ コンポーネントを使用し、`referenceElement` を `JimuMapView` のマップ コンポーネント要素を設定してください。
 
 ## 移行ガイダンス
 
@@ -52,7 +52,7 @@ aliases = ["/use-mapview-sceneview-in-a-widget/"]
 - ユーザーが Map ウィジェットを選択できるように、`jimu-ui/advanced/setting-components` の `MapWidgetSelector` を使用します。
     - `onSelect` コールバックを使用して、選択された map ウィジェットの ID 値を取得します。
     - 選択された ID リストを、通常は `useMapWidgetIds` を介してウィジェットの config に保持します。
-    - これは配列として保存されますが、1 つの map ウィジェットが想定される場合、多くのウィジェットは `useMapWidgetIds?.[0]` を使用します。
+    - 選択した ID は配列として保存されますが、マップ ウィジェットを 1 つだけ使用する場合、多くのウィジェットは `useMapWidgetIds?.[0]` を使用します。
 - ウィジェットが作成者によって選択されたレイヤーまたはテーブルを必要とする場合は、`jimu-ui/advanced/setting-components` の `LayerSetting` を使用します。
     - `LayerSetting` はレイヤーとテーブルの両方を表示できます。
     - ウィジェットがテーブルを必要とする場合は、`LayerSetting` の構成でテーブル表示が有効になっていることを確認してください。
@@ -75,7 +75,7 @@ aliases = ["/use-mapview-sceneview-in-a-widget/"]
 
 ### レイヤー ビューの読み込みパターン
 
-開発者として、カスタム ウィジェット用にレイヤー ビューが利用可能になり次第、それらを取得したいと考えるでしょう。推奨されるパターンは次のとおりです。
+カスタム ウィジェットでは、レイヤー ビューが利用可能になり次第、取得することが望まれます。推奨されるパターンは次のとおりです。
 
 - すべてのレイヤー ビューが本当に必要な場合を除き、`await jimuMapView.whenAllJimuLayerViewLoaded()` は避けてください。すべてのレイヤー ビューを待機すると、ウィジェットの初期化が遅れる可能性があります。
 - ほとんどの場合、`getAllLoadedJimuLayerViews()` を `addJimuLayerViewCreatedListener(listener)` とともに使用します。
@@ -105,13 +105,13 @@ aliases = ["/use-mapview-sceneview-in-a-widget/"]
 {{< callout type="info" >}}
 
 - ArcGIS Maps SDK for JavaScript コンポーネントへの移行の詳細については、[コンポーネントへの移行](../../../javascript/migrate-to-components/tips-for-migrating)を参照してください。
-- さらに、[移行計画：ウィジェットからコンポーネントへ](../../../javascript/migrate-to-components/transition-plan)で、コンポーネントへの移行についてより詳しく学ぶことができます。
+- さらに、[移行計画：ウィジェットからコンポーネントへ](../../../javascript/migrate-to-components/transition-plan)を参照してください。
 
 {{< /callout >}}
 
 ### 推奨パターン 
 
-- ArcGIS map コンポーネントを使用する必要がある場合は、`jimu-core` から `loadArcGISMapComponents` をインポートし、それを呼び出して Map コンポーネント API を読み込みます。
+- ArcGIS マップ コンポーネントを使用する必要がある場合は、`jimu-core` から `loadArcGISMapComponents` をインポートし、それを呼び出してマップ コンポーネント API を読み込みます。
 - Experience Builder は、`arcgis-map` または `arcgis-scene` を通じてマップ ビューをホストするようになりました。推奨事項は次のとおりです。
 
     - `component.referenceElement = jimuMapView.mapComponent` を設定します。`jimuMapView.mapComponent` プロパティは、基盤となる `arcgis-map` または `arcgis-scene` コンポーネントを指します。
@@ -120,7 +120,7 @@ aliases = ["/use-mapview-sceneview-in-a-widget/"]
 - カスタム ウィジェットでポップアップにアクセスする必要がある場合は、次を使用することが推奨されます。
 
     - `jimuMapView.mapComponent.popupElement` または `jimuMapView.getPopupElement()`。
-    - ポップアップの状態処理のための popup element イベント。
+    - ポップアップの状態処理のためのポップアップ要素のイベント。
     - `jimuMapView.mapComponent.openPopup()` および `jimuMapView.mapComponent.closePopup()`。
 
 ## コード例

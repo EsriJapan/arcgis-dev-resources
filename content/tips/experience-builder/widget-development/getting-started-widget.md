@@ -30,13 +30,13 @@ Experience Builder は、インストール用の ZIP ファイルとして提�
 これにより、`client` フォルダー内のすべてのファイル (カスタム ウィジェットのファイルを含む) が左側のエクスプローラー タブで利用できるようになります。また Visual Studio Code は Experience Builder ライブラリーの TypeScript 定義について `client` フォルダーのコンテンツ全体をスキャンし、カスタム ウィジェットの作成中に TypeScript の検証とオート コンプリートが有効になります。
 
 ## Visual Studio Code
-Visual Studio Code をテキスト エディターとして使用している場合、テキスト エディターに機能を追加するために使用できる、[拡張機能のマーケット プレイス](https://code.visualstudio.com/docs/editor/extension-gallery)が用意されています。ArcGIS Experience Builder のカスタム ウィジェットの開発では、インストールする React 拡張機能に加えて、これらの拡張機能が推奨されます (必須ではありません)。
+Visual Studio Code をテキスト エディターとして使用している場合、テキスト エディターに機能を追加するために使用できる、[拡張機能のマーケット プレイス](https://code.visualstudio.com/docs/editor/extension-gallery)が用意されています。ArcGIS Experience Builder のカスタム ウィジェット開発では、必要に応じてインストールする React の拡張機能に加えて、以下の拡張機能も推奨されます (必須ではありません)。
 - [IntelliSense for CSS class names in HTML](https://marketplace.visualstudio.com/items?itemName=Zignd.html-css-class-completion)：ワークスペースにある定義に基づいて、HTML の class 属性の CSS クラス名を補完します。
 - [vscode-styled-components](https://marketplace.visualstudio.com/items?itemName=styled-components.vscode-styled-components)：スタイル付きコンポーネントの強調表示します。
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)：ESLint を Visual Studio Code に統合します。
 
 ## ウィジェット
-ウィジェットは、Experience Builder で設定可能で共有可能な機能群です。基本的に、ウィジェットは jimu フレームワークによってこれらの共通のプロパティが設定された React コンポーネントです。
+ウィジェットは、Experience Builder で設定可能で共有可能な機能単位です。基本的に、ウィジェットは jimu フレームワークによってこれらの共通のプロパティが渡された React コンポーネントです。
 
 - ウィジェットの設定 (id、label、configなど)
 - state や isClassLoaded などを含むウィジェット実行時の情報
@@ -93,5 +93,5 @@ Web 拡張機能リポジトリーのルート フォルダーには、`widgets`
 Experience Builder 開発が初めての方で、基本的な考え方を理解したい方は、以下をチェックしてください。
 
 - [コア コンセプト](../../core-concepts)
-- コードを見て学ぶのが一番良い場合は、[リポジトリー](https://github.com/esri/arcgis-experience-builder-sdk-resources)からクローンして、[サンプル](https://developers.arcgis.com/experience-builder/sample-code/)を参照してください。
+- コードを見て学ぶのが一番良い場合は、[リポジトリー](https://github.com/esri/arcgis-experience-builder-sdk-resources)をクローンして、[サンプル](https://developers.arcgis.com/experience-builder/sample-code/)を参照してください。
 

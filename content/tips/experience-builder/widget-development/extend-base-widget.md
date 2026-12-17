@@ -22,10 +22,10 @@ Experience Builder ウィジェットは、次のファイルで構成されて�
 - `dist`: コンパイル済みのウィジェットのソースコードを配置。ウィジェットのソースコードのフォルダーと同じ構成
 - `icon.svg`: ウィジェット パネルのウィジェットのアイコン
 - `config.json`: ウィジェットのデフォルト設定
-- `manifest.json`: プロパティのリストは `jimu-core/WidgetManifest` で設定した内容を表示
+- `manifest.json`: プロパティの一覧は `jimu-core/WidgetManifest` で設定した内容を参照
 
 ## Client サーバー
-Experience Builder (Developer Edition) で必要なモジュールをインストールしたら、/client ディレクトリで `npm start` を実行して webpack サーバーを起動します。webpack サーバーを起動した状態にすることでソースコードの編集におけるファイル変更を監視し、自動的にコンパイルを行います。通常は、ソースコードを編集する際に webpack サーバーを再起動する必要はありませんが、以下の場合では、サーバーを再起動する必要があります。
+Experience Builder (Developer Edition) で必要なモジュールをインストールしたら、/client ディレクトリで `npm start` を実行して webpack サーバーを起動します。webpack サーバーを起動した状態にすることでソースコードの編集におけるファイル変更を監視し、変更があった場合は自動的にコンパイルします。通常は、ソースコードを編集する際に webpack サーバーを再起動する必要はありませんが、以下の場合では、サーバーを再起動する必要があります。
 
 - 新しいモジュールのインストール
 - ウィジェットの追加、削除、名前の変更
@@ -39,7 +39,7 @@ Experience Builder (Developer Edition) で必要なモジュールをインス�
 {{< /callout >}}
 
 ## ウィジェットの作成
-ウィジェットに必要なファイルを作成する簡単な方法は、[samples repo](https://github.com/esri/arcgis-experience-builder-sdk-resources) にある demo widget をコピーして、`client/your-extensions/widgets` ディレクトリーに配置する方法です。demo widget フォルダーの名前を変更し、`maniest.json` で名前とラベルを変更し、ウィジェットの translations フォルダーにある default.ts ファイルの `_widgetLabel` のプロパティを変更します。widget/React コンポーネントを作成するには、クラスと関数の 2 つの方法があります。以下に、2 つの違いについて紹介します。
+ウィジェットに必要なファイルを作成する簡単な方法は、[samples repo](https://github.com/esri/arcgis-experience-builder-sdk-resources) にある demo widget をコピーして、`client/your-extensions/widgets` ディレクトリーに配置する方法です。demo widget フォルダーの名前を変更し、`manifest.json` で名前とラベルを変更し、ウィジェットの translations フォルダーにある default.ts ファイルの `_widgetLabel` のプロパティを変更します。widget/React コンポーネントを作成するには、クラスと関数の 2 つの方法があります。以下に、2 つの違いについて紹介します。
 
 {{< callout >}}
 
@@ -51,17 +51,17 @@ default.ts の `_widgetLabel` は、常に manifest.json の `label` と同じ�
 
     - ES6 クラスを利用し、React のコンポーネント クラスを拡張します。
     - 独自のデータを state で維持します。
-    - props(properties) をクラス コンポーネントに渡し、this.props でアクセスします。
+    - props(properties) をクラス コンポーネントに渡し、this.props を使用してアクセスします。
     - render() メソッドを使います。
 
 - 関数コンポーネント
 
-    - アロー関数を使った JavaScript の基本的な関数ですが、通常の関数キーワードを使用することができます。
+    - アロー関数を使った JavaScript の基本的な関数ですが、通常の function キーワードを使用することができます。
     - props を受け入れて使用します。
     - React Hooks を使用して state やその他の機能を使用します。
     - render() メソッドはありません。
 
-開発者向けドキュメントで使用されているサンプルは、1 つを除いてすべてクラス コンポーネントに基づいています。今後のリリースでは、関数コンポーネントのサンプルを追加する予定です。
+開発者向けドキュメントで使用されているサンプルは、1 つを除いてすべてクラス コンポーネントに基づいています。今後のリリースでは、関数コンポーネントのサンプルを段階的に追加する予定です。
 
 ### 関数コンポーネントを使ったウィジェットの作成
 
@@ -82,8 +82,8 @@ export default function Widget (props: AllWidgetProps<IMConfig> ) {
 
 ### クラス コンポーネントを使ったウィジェットの作成
 
-以下の例では、React.PureComponent クラスを拡張して、シンプルな hello world クラスの widget/component を作成する方法を示しています。ウィジェットは、`export default class Widget extends React.Component<AllWidgetProps>, any>` で `AllWidgetProps` 型で宣言されており、ウィジェットの props を使用しています。 `render()` メソッドは、translations ファイル内の `_widgetLabel` のプロパティで設定した テキスト名：`hello world` とウィジェット名を返すために呼び出されます。
-この React コンポーネントのパターンは[React チームによって推奨されていません](https://react.dev/reference/react/Component)。一般的には、前のセクションで説明した関数型コンポーネントを使用しましょう。
+以下の例では、React.PureComponent クラスを拡張して、シンプルな hello world クラスの widget/component を作成する方法を示しています。ウィジェットは、`export default class Widget extends React.Component<AllWidgetProps>, any>` で `AllWidgetProps` 型で宣言されており、ウィジェットの props を使用しています。 `render()` メソッドは、`hello world` というテキストと、ラベル プロパティから取得したウィジェット名を返します。
+この React コンポーネントのパターンは[React チームによって推奨されていません](https://react.dev/reference/react/Component)。一般的には、前のセクションで説明した関数コンポーネントを使用しましょう。
 
 ```jsx
 //a custom pragma to transform your jsx into plain JavaScript
@@ -105,7 +105,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<{}>, any>
 
 ## ウィジェットの UI 設定
 
-ウィジェットの UI 設定は、ウィジェットの作成と似ていますが、setting フォルダーの setting.tsx を使用することができます。ウィジェットの UI 設定を作成するには、クラスと関数の 2 つの方法があります。クラス コンポーネントを使用するには、`React.PureComponent` クラスを継承します。この例では、データ ソースを追加して設定パネルの config.json ファイルを操作する方法を示しています。また、この例では以下のインポートに注意する必要があります。
+ウィジェットの UI 設定は、ウィジェットの作成と似ていますが、setting フォルダーに setting.tsx が存在する点が異なります。。ウィジェットの UI 設定を作成するには、クラスと関数の 2 つの方法があります。クラス コンポーネントを使用するには、`React.PureComponent` クラスを継承します。この例では、設定パネルでデータ ソースを追加し、config.json ファイルの設定を操作する方法を示しています。
 
 - import `React` は `React.PureComponent` クラスに使用されます。
 - import `DataSourceTypes` はデータ ソースの種類に使用します。
@@ -123,7 +123,7 @@ import {IMConfig} from '../config';
 import defaultI18nMessages from './translations/default'
 ```
 
-`React.PureComponent` クラスは `AllWidgetSettingsProps` 型と `IMConfig` 型で宣言されています。`supportedTypes` プロパティは、クラス全体を通してデータ ソース タイプの Webmap に使用されます。`onDataSourceSelected` は、データ ソースの選択を処理する関数を持つクラス プロパティです。`this.props.OnSettingChange()` 関数は、設定 UI の変更を通知するために使用されます。`onP1Change` と `onP2Change` クラス プロパティは、React のイベント処理を使用して、config.json ファイルの値の設定を助けます。
+`React.PureComponent` クラスは `AllWidgetSettingsProps` 型と `IMConfig` 型で宣言されています。`supportedTypes` プロパティは、クラス全体を通してデータ ソース タイプの Webmap に使用されます。`onDataSourceSelected` は、データ ソースの選択を処理する関数を持つクラス プロパティです。`this.props.OnSettingChange()` 関数は、設定 UI の変更を通知するために使用されます。`onP1Change` と `onP2Change` は、React のイベント処理を使用して、config.json ファイルの設定値を更新するためのクラス プロパティです。。
 
 ```jsx
 export default class Setting extends React.PureComponent{
@@ -153,7 +153,7 @@ export default class Setting extends React.PureComponent{
     }
 ```
 
-jimu ライブラリーには、ウィジェットで使用できるコンポーネントがあります。例えば、Web マップを選択のための UI を支援するために、`DataSourceSelector` コンポーネントが、選択されたデータ ソースのタイプ、ID、およびコールバックを処理するために使用されます。さらに、`SettingSection` コンポーネントと `SettingRow` コンポーネントは、翻訳や config ファイルからの文字列のコンテナの整形を処理するために使用されます。
+jimu ライブラリーには、ウィジェットで使用できるコンポーネントがあります。例えば、Web マップを選択する UI を実装する際には、`DataSourceSelector` コンポーネントを使用して、データ ソースのタイプや ID、選択時のコールバックを処理できます。また、`SettingSection` コンポーネントと `SettingRow` コンポーネントは、翻訳ファイルや設定ファイルから取得した文字列を表示するコンテナーのレイアウトや書式設定に使用します。
 
 ```jsx
 render(){
@@ -234,7 +234,7 @@ props.intl.formatMessage({id: 'str1', defaultMessage: defaultMessage.str1})
 
 ## マップ ビュー/シーン ビュー
 
-ほとんどの Experience Builder では、ウィジェットはマップ ビュー/シーン ビューで動作し、同様にビュー内のレイヤーにアクセスする必要があります。一貫した拡張性モデルを持つことを保証するために、Experience Builder フレームワーク内での使用をより簡単にするために、他のクラスやメソッドに加えて、`MapViewManager` クラスが `jimu-arcgis` で利用可能です。基本的に全てのウィジェットは `createJimuMapView` メソッドを呼び出して `MapViewManager` にマップ ビュー/シーン ビューを追加し、他のウィジェットで使用できるようにすることができます。
+ほとんどの Experience Builder では、ウィジェットはマップ ビュー/シーン ビューで動作し、同様にビュー内のレイヤーにアクセスする必要があります。Experience Builder フレームワークでは、一貫した拡張モデルを提供し、ウィジェットの開発を容易にするため、`jimu-arcgis` に `MapViewManager` クラスをはじめとするクラスやメソッドが用意されています。基本的に全てのウィジェットは `createJimuMapView` メソッドを呼び出して `MapViewManager` にマップ ビュー/シーン ビューを追加し、他のウィジェットで使用できるようにすることができます。
 
 ```jsx
       MapViewManager.getInstance().createJimuMapView({
@@ -254,7 +254,7 @@ props.intl.formatMessage({id: 'str1', defaultMessage: defaultMessage.str1})
 ## ArcGIS Maps SDK for JavaScript のモジュール
 既定では、Experience Builder はアプリのロード時に ArcGIS Maps SDK for JavaScript (JS API) をロードしません。JS API モジュールを利用するには、2 つのオプションがあります。
 
-- JS API に依存するウィジェット (例：JS API がないと何もできません。)
+- JS API に依存するウィジェット (例：JS API がないとほとんどの機能を実行できないウィジェット)
   - ウィジェットの `manifest.json` で `jimu-arcgis` 依存関係を宣言します。
   - `widget.tsx` で必要なモジュールをインポート `import Query from 'esri/tasks/support/Query'` します。
 
@@ -266,7 +266,7 @@ props.intl.formatMessage({id: 'str1', defaultMessage: defaultMessage.str1})
   })
 ```
 
-- 条件付きで JS API に依存するウィジェット (例：JS API がなくても何かを実行することはできます。)
+- 条件付きで JS API に依存するウィジェット (例：JS API がなくても一部の機能を実行できるウィジェット)
   - `import {loadArcGISJSAPIModules}` と `loadArcGISJSAPIModules([])` を使用してモジュールを動的にロードします。
 
 ```jsx
@@ -279,7 +279,7 @@ props.intl.formatMessage({id: 'str1', defaultMessage: defaultMessage.str1})
 ```
 
 ## インライン編集をサポート
-構成可能なすべてのウィジェットは、ウィジェットの構成を可能にする設定ページを提供する必要があります。ただし、構成によっては、設定パネルよりもウィジェットの設定を変更する方が簡単な場合があります。このワークフローでは、ウィジェットはインライン編集機能を提供することで、この機能をサポートすることができます。
+構成可能なすべてのウィジェットは、ウィジェットの構成を可能にする設定ページを提供する必要があります。ただし、設定内容によっては、設定パネルを使用するよりも、ウィジェット上で直接設定を変更する方が簡単な場合があります。このワークフローでは、ウィジェットはインライン編集機能を提供することで、この機能をサポートすることができます。
 
 インライン編集を実装する方法はいくつかあります。
 
@@ -287,12 +287,12 @@ props.intl.formatMessage({id: 'str1', defaultMessage: defaultMessage.str1})
 - ウィジェットの `manifest.json` の `properties` オブジェクトに `hasEmbeddedLayout` を宣言します。この場合、ユーザーが他のウィジェットをウィジェットの中でドラッグ＆ドロップできるようにするために、レイアウト コンポーネントを使用することをお勧めします。`jimu-layouts/layout-builder` と `jimu-layouts/layout-runtime` からエクスポートされた 2 つのレイアウト コンポーネントがあります。ウィジェットでは、jimu-layouts/layout-runtime からエクスポートされたレイアウトコンポーネントを使用する必要があります。`jimu-layouts/layout-builder` からエクスポートされたコンポーネントにアクセスするには、`this.props.builderSupportModules.LayoutClass` を使用します。`List` ウィジェットはこの手法を使っています。
 - ウィジェットの `manifest.json` で `CONTEXT_TOOL` 拡張機能を宣言します。宣言した拡張機能は選択ツールバーで利用できるようになります。`Image` ウィジェットは、このように選択ツールバーに shape ツールや crop ツールを追加して使用します。
 
-インライン編集をサポートするために、ウィジェットは Builder でウィジェットを起動した時にのみ必要なモジュールが含まれている場合があります。このシナリオでは、これらのモジュールを `builder-support.tsx` に配置します。このファイルは `widget.tsx` と同じフォルダーにあるはずです。このファイル内のモジュールは、ウィジェットが Builder で起動されると、`this.props.builderSupportModules.widgetModules` 内で利用できるようになります。
+インライン編集をサポートするウィジェットでは、Builder 内でウィジェットを起動した場合にのみ必要となるモジュールが存在することがあります。このシナリオでは、これらのモジュールを `builder-support.tsx` に配置します。このファイルは `widget.tsx` と同じフォルダーにあるはずです。このファイル内のモジュールは、ウィジェットが Builder で起動されると、`this.props.builderSupportModules.widgetModules` 内で利用できるようになります。
 
 ## ベストプラクティス
 
 - ウィジェットのクラス名として `widget-<widget name>` を、ウィジェット設定のクラス名として `widget-setting-<widget name>` を使用して、ウィジェットのルート CSS クラス名を指定します。
-- サードパーティの内蔵ライブラリーをロードするには `import {} from 'jimu-core'` を使います。例えば、`import {React} from 'jimu-core` から {React} をインポートします; `import {} from '3rd_lib'` を使うと、lib がウィジェットに組み込まれるので、ウィジェットのサイズは大きくなります。
+- Experience Builder に組み込まれているサードパーティ ライブラリーを読み込む場合は、`import {} from 'jimu-core'` を使用します。例えば、`import {React} from 'jimu-core` から {React} をインポートします; `import {} from '3rd_lib'` を使うと、lib がウィジェットに組み込まれるので、ウィジェットのサイズは大きくなります。
 - widget の `src` フォルダーに Typesafe 設定ファイルを作成し、`widget.tsx` と `setting.tsx` の両方で使用します。
-- 可能な限りアウトオブボックスの UI コンポーネントを活用して、[ウィジェット UI](../widget-ui) を作成する方法の詳細をご覧ください。
+- 可能な限り標準で提供されている UI コンポーネントを活用して、[ウィジェット UI](../widget-ui) を作成する方法の詳細をご覧ください。
 

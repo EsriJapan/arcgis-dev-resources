@@ -24,17 +24,17 @@ Jimu フレームワークは、以下を含むいくつかの技術の上に構
 ## 開発
 [TypeScript](https://www.typescriptlang.org/) は JavaScript のスーパーセットで、言語に静的な型付けを追加しています。ArcGIS Experience Builder でウィジェット、テーマ、その他のコンポーネントを開発するには、TypeScript を使用します。TypeScript には、次のような多くの利点があります。
 
-- 型宣言によるエラー検出
+- 型宣言によるエラーの即時検出
 - よりよい IDE エクスペリエンス
 - セルフドキュメント コード
-- より読みやすく、わかりやすい
+- コードの可読性と理解しやすさの向上
 
 ## コア コンセプト
 Experience Builder のエクスペリエンスは、Web アプリケーションを作成するために連携するさまざまなコンポーネントで構成されます。これらのコア コンセプトを理解することで、Experience Builder のフレームワークを効果的にナビゲートし、開発することができます。
 
 | コンセプト | 説明 |
 |:---|:---:|
-| [Page](https://developers.arcgis.com/experience-builder/guide/core-concepts/page/) |1 つの画面に、複数のセクションやビューを含めることができます。|  
+| [Page](https://developers.arcgis.com/experience-builder/guide/core-concepts/page/) |ページは単一の画面であり、複数のセクションやビューを含めることができます。|  
 | [Window](https://developers.arcgis.com/experience-builder/guide/core-concepts/window/) | ページと同様に、固定表示モードやアンカー表示モードに対応した、設定可能なコンテナーです。 |
 | [Section and view](https://developers.arcgis.com/experience-builder/guide/core-concepts/section-view/) | セクションとは、複数のビューを含めることができるページの一部です。ビューとは、ページやウィンドウのようなレイアウト コンテナーですが、セクション内にのみ配置することができます。 |
 | [Screen group](https://developers.arcgis.com/experience-builder/guide/core-concepts/screen/) | アプリケーションのレイアウトを整理・管理するために使用できる一連の画面。 |
@@ -44,7 +44,7 @@ Experience Builder のエクスペリエンスは、Web アプリケーション
 | [Jimu](https://developers.arcgis.com/experience-builder/guide/core-concepts/jimu/) | ArcGIS Experience Builder の拡張性フレームワーク。開発者がカスタム ウィジェット、テーマ、アクションを作成できるようにするものです。 |
 | [Data source](https://developers.arcgis.com/experience-builder/guide/core-concepts/data-source/) | アプリケーション内で使用できる外部データへの接続。これには、地図、レイヤー、その他のデータ タイプが含まれる場合があります。 |
 | [Data action](https://developers.arcgis.com/experience-builder/guide/core-concepts/data-action/) | データ ソースに対して実行できる操作。たとえば、データのクエリーやフィルタリングなど。 |
-| [Message and action](https://developers.arcgis.com/experience-builder/guide/core-concepts/message-action/) | メッセージとは、特定のイベントや変更を他のウィジェットに通知するために、ウィジェットまたは EXB フレーム ワークによって発行される通知のことです。アクションとは、ボタンのクリックや項目の選択など、ユーザーの操作によってトリガーされる操作のことです。 |
+| [Message and action](https://developers.arcgis.com/experience-builder/guide/core-concepts/message-action/) | メッセージとは、特定のイベントや変更を他のウィジェットに通知するために、ウィジェットまたは EXB フレームワークによって発行される通知のことです。アクションとは、ボタンのクリックや項目の選択など、ユーザーの操作によってトリガーされる操作のことです。 |
 | [Map/Scene view](https://developers.arcgis.com/experience-builder/guide/core-concepts/map-scene-view/) | マップまたはシーン ビューとは、アプリケーションにおける地理データの視覚的な表現のことです。マップやレイヤー、その他の空間情報を表示することができます。 |
 
 ## 製品と提供状況

@@ -6,14 +6,14 @@ aliases = ["/layout/"]
 
 出典：ArcGIS Experience Builder - Guide - [Layout](https://developers.arcgis.com/experience-builder/guide/core-concepts/layout/)
 
-## レイアウト (Layout)
+## レイアウト (Layout) とは
 ArcGIS Experience Builder のレイアウトは、ウィジェット、セクション、スクリーン グループなどのコンテンツが、レイアウト コンテナー内でどのように配置されるかを定義します。ページ、ビュー、ウィンドウ、さらにはウィジェット自体も、レイアウト コンテナーとして使用できます。レイアウトによって、アプリ内のコンテンツの構造や視覚的な配置が決まります。
 
 ## なぜレイアウトを使うのか
 レイアウトを使用すると、明確なナビゲーションと操作パターンを備えた構造的なデザインを作成し、ユーザー エクスペリエンスを向上できます。レイアウトの主な用途は次のとおりです。
 
 - コンテンツを視覚的に整理し、アプリケーションを使いやすくします。
-- 大・中・小など異なるサイズモードに対応した、レスポンシブ デザインを可能にします。
+- 大・中・小の異なるサイズ モードに対応した、レスポンシブ デザインを可能にします。
 - ウィジェットやその他の要素を複数のコンテナーまたはスクリーンにどのように配置するかを定義することで、再利用性と一貫性を確保します。
 - ウィジェットをレイアウト コンテナーとして使用し、その内部に他のウィジェットをドラッグ アンド ドロップできるようにします。
 
@@ -32,12 +32,12 @@ Experience Builder におけるレイアウトは、ウィジェットやセク�
 ArcGIS Experience Builder でレイアウトを使用する一般的な手順は次のとおりです。
 
 1. [レイアウトの追加](./#1-レイアウトの追加)
-エクスペリエンスにページまたはウィンドウにレイアウトを追加します。
+エクスペリエンスのページまたはウィンドウにレイアウトを追加します。
 
 2. [レイアウト設定の構成](./#2-レイアウト設定の構成)
 レイアウト タイプ、構造、レスポンシブ動作を設定します。
 
-3. [レイアウトの追加と配置](#3-ウィジェットの追加と配置)
+3. [ウィジェットの追加と配置](#3-ウィジェットの追加と配置)
 ウィジェットをレイアウト内に配置し、その配置を調整します。
 
 
@@ -66,7 +66,7 @@ ArcGIS Experience Builder でレイアウトを使用する一般的な手順は
 レイアウトを設定した後、ウィジェットを追加し、必要に応じて配置を調整します。
 
 1. **ウィジェットを追加**
-    - ウィジェットをレイアウト セクションにドラッグ アンド ドロップします。
+    - ウィジェットをレイアウト内のセクションにドラッグ アンド ドロップします。
     - ウィジェットを希望する順序と場所に配置します。
 
 2. **配置とサイズ調整**
@@ -85,7 +85,7 @@ ArcGIS Experience Builder でレイアウトを使用する一般的な手順は
 ## コード例
 レイアウト ウィジェットやレイアウト機能を持つウィジェットの完全な動作コード例については、[ArcGIS Experience Builder SDK Resources リポジトリー](https://github.com/Esri/arcgis-experience-builder-sdk-resources/tree/master/widgets/layout-widgets)をご覧ください。具体的な例は次のとおりです。
 
-- [Dock layout widget](https://github.com/Esri/arcgis-experience-builder-sdk-resources/tree/master/widgets/layout-widgets/dock)：ドラッグ、リサイズ、インタラクティブ機能を備えたカスタム レイアウト ウィジェットの完全に動作する実装例。
+- [Dock layout widget](https://github.com/Esri/arcgis-experience-builder-sdk-resources/tree/master/widgets/layout-widgets/dock)：ドラッグ、リサイズ、インタラクティブ機能を備えたカスタム レイアウト ウィジェットの完全な実装例。
 - [Widget with layout](https://github.com/Esri/arcgis-experience-builder-sdk-resources/tree/master/widgets/layout-widgets/widget-with-layout)：レイアウト機能を含む通常のウィジェットの例
 
 これらの例には次の内容が含まれます。

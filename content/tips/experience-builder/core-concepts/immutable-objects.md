@@ -7,9 +7,9 @@ aliases = ["/immutable-objects/"]
 出典：ArcGIS Experience Builder - Guide - [Immutable-objects](https://developers.arcgis.com/experience-builder/guide/immutable/)
 
 ## イミュータブル オブジェクトとは
-**イミュータビリティ** (不変性) とは、一度作成されたデータは変更できないという性質を指します。
+**イミュータビリティ** (不変性) とは、一度作成されたデータを変更できないという性質を指します。
 一方、ミュータブル (可変) なデータは作成後に変更可能です。
-JavaScript のオブジェクトや配列はデフォルトでミュータブルですが、[React](https://react.dev/) や [Redux](https://redux.js.org/) では状態をイミュータブルに更新することが求められます。
+JavaScript のオブジェクトや配列はデフォルトでミュータブルですが、[React](https://react.dev/) や [Redux](https://redux.js.org/) では、すべての状態更新をイミュータブルに行うことが求められます。
 ArcGIS Experience Builder では、[seamless immutable](https://www.npmjs.com/package/seamless-immutable-mod) ライブラリーを使用して、データの不変性を確保しています。
 
 ## なぜイミュータブル オブジェクトを使うのか
@@ -19,7 +19,7 @@ ArcGIS Experience Builder が基盤としている React と Redux は、次の�
 - **デバッグ**: イミュータブルなデータを使用すると、状態の変化を追跡したり、問題を特定したりするのが容易になります。
 
 ## イミュータブル型  
-Experience Builder 内のイミュータブル型は、次のように慣例として `IM` で始まります。
+Experience Builder 内のすべてのイミュータブル型は、慣例として `IM` で始まります。
 
 ```jsx
 // Examples of immutable types
@@ -157,9 +157,9 @@ const imNewObject = imObject.merge(modifierObject)
 
 | シナリオ | 推奨される方法 | 理由 |
 |----|----|----|
-| 単一のプロパティの更新 | `set()` または `setIn()` | 効率的 |
+| 単一のプロパティの更新 | `set()` または `setIn()` | 最も効率的 |
 | 複数のプロパティの更新 | `merge()` | オブジェクトの生成数を削減 |
-| 配列のフィルタリング | `flatMap()` | 機能的なアプローチ |
+| 配列のフィルタリング | `flatMap()` | 関数型アプローチ |
 | 配列に対する複数の操作をまとめて行う | `asMutable()` に続けて `Immutable()` | 中間オブジェクトの削減 |
 | 深い階層のオブジェクト更新 | `setIn()` | ディープ クローニングの回避 |
 

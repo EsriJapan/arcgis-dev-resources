@@ -1,6 +1,6 @@
 +++
 title = "ウィジェット間の通信"
-description = "ウィジェット同士がどのように相互に通信する方法について紹介します。"
+description = "ウィジェット間で通信する方法について紹介します。"
 weight = 11
 aliases = ["/widget-communication/"]
 +++
@@ -8,7 +8,7 @@ aliases = ["/widget-communication/"]
 出典：ArcGIS Experience Builder - Guide - [Widget communication](https://developers.arcgis.com/experience-builder/guide/widget-communication/)
 
 
-ArcGIS Experience Builder ウィジェットは機能の単位であり、ウィジェットは 1 つの機能に焦点を当てます。しかし、多くの場合、タスクを完了するために複数のウィジェットを連携させる必要があります。そのためには、フレーム ワーク レベルでウィジェット同士が通信できる方法が必要です。Experience Builder では次の方法でこれを実現できます。
+ArcGIS Experience Builder ウィジェットは機能の単位であり、ウィジェットは 1 つの機能に焦点を当てています。しかし、多くの場合、タスクを完了するために複数のウィジェットを連携させる必要があります。そのためには、フレーム ワーク レベルでウィジェット同士が通信できる方法が必要です。Experience Builder では次の方法でこれを実現できます。
 
 1. Configurable (設定によって実現)
     - [ウィジェット間で同じデータ ソース/データ ビューを使用する](#ウィジェット間で同じデータソースデータビューを使用する)
@@ -23,7 +23,7 @@ ArcGIS Experience Builder ウィジェットは機能の単位であり、ウィ
 Configurable とはユーザーがビルダー内でウィジェット間の通信方法を設定できることを意味します。Programming とはウィジェット間の通信がコードによって行われることを意味します。
 
 ## ウィジェット間で同じデータソース/データビューを使用する
-複数のウィジェットが同じデータ ソースまたはデータ ビューを使用する場合、それらのウィジェットは同じ選択、同じデータ レコードなど、同じデータ ソースの状態を取得できます。ウィジェットはこれらのデータを使用してデータ ソースの状態を同期できます。例えば、複数のウィジェットが同じデータ レコードを読み込んで、異なるビューを表示することができます。あるウィジェットはユーザーに選択を行わせ、別のウィジェットは選択状態を監視し、選択されたデータの詳細を表示することができます。
+複数のウィジェットが同じデータ ソースまたはデータ ビューを使用する場合、それらのウィジェットは同じ選択状態、データ レコード、データ ソースのステータスを取得できます。ウィジェットはこれらのデータを使用してウィジェット間でデータ ソースの状態を同期できます。例えば、複数のウィジェットが同じデータ レコードを読み込んで、異なるビューを表示することができます。あるウィジェットはユーザーに選択を行わせ、別のウィジェットは選択状態を監視し、選択されたデータの詳細を表示することができます。
 
 複数のウィジェットが同じデータ ソースの異なるデータ ビューを使用しても選択内容がデータ ビューのフィルター条件を満たしていれば、同じ選択内容を取得できます。
 
@@ -45,7 +45,7 @@ Configurable とはユーザーがビルダー内でウィジェット間の通�
 
 ## ウィジェットの state を使用してウィジェット間で状態を共有
 
-React コンポーネントとしてのウィジェットは内部 state （状態） を持つことができますが、他のウィジェットはこの state にアクセスすることができません。Jimu は state 管理 として Redux を使用しています。多くの情報を Redux store に保存します。情報の一つは `widgetsState` と呼ばれるもので、型の定義は `jimu-core/lib/types/state` にあります。`widgetState` に保存された情報は、他のすべてのウィジェットからアクセス可能です。`widgetsState` に情報を保存するには、以下のコードを参照してください。
+React コンポーネントとしてのウィジェットは内部 state (状態) を持つことができますが、他のウィジェットはこの state にアクセスすることができません。Jimu は state の管理に Redux を使用しており、多くの情報を Redux store に保存します。情報の一つは `widgetsState` と呼ばれるもので、型の定義は `jimu-core/lib/types/state` にあります。`widgetsState` に保存された情報は、他のすべてのウィジェットからアクセス可能です。`widgetsState` に情報を保存するには、以下のコードを参照してください。
 
 ```tsx
 import {appActions} from 'jimu-core';
@@ -57,10 +57,10 @@ import {appActions} from 'jimu-core';
 * propKey: "a.b.c" といったフォーマットの文字列
 * value: 保存したい情報
 */
-this.props.dispatch(appActions.widgetStatePropChange(widgetId, propKey, value))
+this.props.dispatch(appActions.widgetsStatePropChange(widgetId, propKey, value))
 ```
 
-例えば、`this.props.dispatch(appActions.widgetStatePropChange("w1", "a.b1", "value1"))` と `this.props.dispatch(appActions.widgetStatePropChange("w1", "a.b2", "value2"))` を呼び出すと、Redux store でこの store の state が取得されます。
+例えば、`this.props.dispatch(appActions.widgetsStatePropChange("w1", "a.b1", "value1"))` と `this.props.dispatch(appActions.widgetsStatePropChange("w1", "a.b2", "value2"))` を呼び出すと、Redux store でこの store の state が取得されます。
 
 ```tsx
 widgetsState: {
@@ -73,14 +73,14 @@ widgetsState: {
 }
 ```
 
-ウィジェット2 の `w1` が格納した情報にアクセスするには、`mapExtraStateProps` を使用するか、`useSelect` フックを使用して store から値を選択することができます。
+ウィジェット `w1` が保存した情報に別のウィジェット (ウィジェット2) からアクセスするには、`mapExtraStateProps` または `useSelect` フックを使用して、Redux store から値を取得できます。
 
-ただし、`widgetState` にはプレーンな（つまり、関数を持たない）JavaScript オブジェクトのみを格納することができます。複雑な JavaScript オブジェクト（例：関数コンストラクタから作成されたものや、関数メンバーを持つもの）を格納するには、`this.props.dispatch(appActions.widgetMutableStatePropChange(widgetId, propKey, value))` を使用して値を格納し、`MutableStoreManager.getInstance().getStateValue()` を使用してアクセスすることができます。
+ただし、`widgetsState` にはプレーンな (つまり、関数を持たない) JavaScript オブジェクトのみを格納することができます。複雑な JavaScript オブジェクト (例：関数コンストラクタから作成されたものや、関数メンバーを持つもの) を格納するには、`this.props.dispatch(appActions.widgetMutableStatePropChange(widgetId, propKey, value))` を使用して値を格納し、`MutableStoreManager.getInstance().getStateValue()` を使用してアクセスすることができます。
 
 ## ウィジェット間で state を共有するための独自の redux store/action/reducer を用意
 これにより、state の管理をより柔軟にカスタマイズすることができます。これは通常の Redux で行う方法とほぼ同じです。ご存知のように、Redux には 1 つの store と 1 つの root reducer があり、これは jimu によって使用されます。ウィジェット開発者が通常の Redux の方法で state を管理できるようにするために、jimu は `ReduxStore` 拡張ポイントを定義しています。Redux を使用する必要があるウィジェットはこの拡張ポイント用の拡張を提供できます。
 
-- `ReduxStoreExtension` インターフェイスを実装する拡張クラスを作成します。このクラスは `my-store.ts` として作成します。
+- `ReduxStoreExtension` インターフェイスを実装する拡張クラスを作成し、`my-store.ts` というファイル名で保存します。
 
 ```tsx
 import {extensionSpec} from 'jimu-core';

@@ -16,7 +16,7 @@ Experience Builder に付属する事前構築済みのコンポーネントで�
 - **カスタム ウィジェット** (Custom widgets)：
 Developer Edition を使用して開発者が作成するコンポーネントで、特定の要件に対応するための機能を実装します。
 
-各ウィジェットは、動作や外観をカスタマイズするための設定できます。設定は次の方法で管理できます。
+各ウィジェットでは、動作や外観をカスタマイズするための設定できます。設定は次の方法で管理できます。
 
 - 標準プロパティを変更するためのインターフェイスである、ビルダー環境の設定 UI
 - 設定 UI がない場合に高度な設定オプションを編集できる、JSON エディター
@@ -27,7 +27,7 @@ Developer Edition を使用して開発者が作成するコンポーネント�
   ウィジェットは、メッセージ アクションを通じて他のウィジェットと連携し、データ アクションを通じてデータを処理できます。これによりウィジェット間で通信し、複数のデータ ソースから取得したデータを処理できます。詳細は [ウィジェット間の通信](../../widget-development/widget-communication/)をご覧ください。
 
 - **拡張機能**  
-  ウィジェットは拡張機能を使用して、アプリケーションのライフサイクル内の特定のタイミングで処理を実行できます。たとえば、`AppConfigProcessor` 拡張ポイントを使用すると、ウィジェットは実行時にアプリケーション構成を処理・変更できます。利用可能な拡張ポイントの詳細は、[拡張ポイント](../extension-points/)のガイドをご覧ください。
+  ウィジェットは拡張機能を使用して、アプリケーションのライフサイクルにおける特定のタイミングで処理を実行できます。たとえば、`AppConfigProcessor` 拡張ポイントを使用すると、ウィジェットは実行時にアプリケーション構成を処理・変更できます。利用可能な拡張ポイントの詳細は、[拡張ポイント](../extension-points/)のガイドをご覧ください。
 
 ## ウィジェットの使用方法
 ArcGIS Experience Builder でウィジェットを使用する一般的な手順は次のとおりです。
@@ -67,7 +67,7 @@ ArcGIS Experience Builder でウィジェットを使用する一般的な手順
 
 1. レイアウト内でウィジェットを移動したり、サイズ変更したりして、配置を変更します。
 2. 背景、枠線、余白などのスタイルを適用して、各ウィジェットの外観をカスタマイズします。
-3. 整列ツールや均等配置ツールを使用して、ユーザビリティーに考慮してウィジェットを整理します。
+3. 整列ツールや均等配置ツールを使用して、ユーザビリティーに考慮しながらウィジェットを配置します。
 
 ## ウィジェットの UI 構築
 カスタム ウィジェットを開発する際、UI を構築するには下記の方法があります。
@@ -97,7 +97,7 @@ ArcGIS Experience Builder でウィジェットを使用する一般的な手順
   - 実行時に [JimuMapViewComponent](https://developers.arcgis.com/experience-builder/api-reference/jimu-arcgis/JimuMapView/) を使用します。
 
 ## カスタム ウィジェット開発
-カスタム ウィジェットを作成することで、ArcGIS Experience Builder の機能の拡張が可能です。カスタム ウィジェットは、[ArcGIS Experience Builder Developer Edition](https://developers.arcgis.com/experience-builder/guide/install-guide/) を使用して構築します。Developer Edition は、新しいウィジェットをビルダー環境に作成・統合することができるツールと API を提供します。
+カスタム ウィジェットを作成することで、ArcGIS Experience Builder の機能の拡張が可能です。カスタム ウィジェットは、[ArcGIS Experience Builder Developer Edition](https://developers.arcgis.com/experience-builder/guide/install-guide/) を使用して構築します。Developer Edition は、新しいウィジェットを作成し、ビルダー環境に統合するためのツールと API を提供します。
 
 {{< callout >}}
 

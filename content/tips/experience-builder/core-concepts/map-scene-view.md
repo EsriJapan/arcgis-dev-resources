@@ -8,7 +8,7 @@ aliases = ["/map-scene-view/"]
 
 ## マップ ビューとシーン ビューとは何か
 
-ArcGIS Experience Builder は、ArcGIS Maps SDK for JavaScript と同じマップおよびシーン ビューの概念を使用しています。Experience Builder では、実行時のビューが `JimuMapView` によってラップされているため、ウィジェットはマップ操作、メッセージ、アクションに関して一貫した拡張モデルを使用できます。
+ArcGIS Experience Builder は、ArcGIS Maps SDK for JavaScript と同じマップおよびシーン ビューの概念を使用しています。Experience Builder では、実行時のビューが `JimuMapView` によってラップされているため、ウィジェットはマップ操作、メッセージ、アクションに関して一貫した拡張モデルを利用できます。
 
 ## インターフェイスとライフサイクル
 `JimuMapView` のインスタンスは、マップ ウィジェットによって作成および管理されます。
@@ -17,14 +17,14 @@ ArcGIS Experience Builder は、ArcGIS Maps SDK for JavaScript と同じマッ�
 - 実行時には、ウィジェットはアクティブな `JimuMapView` を受け取り、基盤となる ArcGIS Maps SDK ビューを操作できます。
 
 ## プロパティ
-`JimuMapView` には、いくつかの重要なプロパティが用意されています。
+`JimuMapView` には、いくつかの主要なプロパティが用意されています。
 - `view`: ArcGIS Maps SDK の MapView または ScenView オブジェクト。
 - `dataSourceId`: そのビューを作成した Web マップまたは Web シーンのデータ ソース ID。
 - `mapWidgetId`: そのビューを所有するマップ ウィジェットの ID。
 - `jimuLayerViews`: そのビューに関連付けられたレイヤー ビューのラッパーの集合。
 
 ## ウィジェットで JimuMapView を使用する方法
-ウィジェットでマップやシーン ビューが必要な場合、一般的なワークフローは次のとおりです。
+ウィジェットでマップ ビューやシーン ビューが必要な場合、一般的なワークフローは次のとおりです。
 
 1. ウィジェットの設定ページで、`MapWidgetSelector` を使用して、作成者がマップ ウィジェットを選択できるようにします。
 2. 選択されたマップ ウィジェットの ID をウィジェットの設定に保存します。

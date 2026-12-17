@@ -8,10 +8,10 @@ aliases = ["/jimu/"]
 
 <img src="https://developers.arcgis.com/experience-builder/static/7e01e3198aa6764375279e714ee56f3d/4cdf7/jimu-framework.png"></img>
 
-## Jimu
+## Jimu とは
 Jimuは、ArcGIS Experience Builder を支えるコア JavaScript フレームワークです。Experience Builder に拡張性とカスタマイズ性を提供します。Jimu は以下の機能を提供します。
 
-- 拡張性フレームワーク：カスタム コンポーネントを作成できるアーキテクチャー
+- 拡張性フレームワーク：カスタム コンポーネントの作成を可能にするアーキテクチャー
 - 構成システム：コードを記述せずにエクスペリエンスをカスタマイズするための仕組み
 - パッケージ ライブラリー：さまざまな開発要件に対応するライブラリーのコレクション
 - 開発ツール：アプリケーション構築のためのユーティリティーとパターン
@@ -59,7 +59,7 @@ const Widget = (props: AllWidgetProps<any>) => {
 
 export default Widget
 ```
-メッセージ アクションとデータ アクション は JavaScript クラスであり、`AbstractDataAction` および `AbstractMessageAction` クラスを継承して作成することが推奨されます。
+メッセージ アクションとデータ アクションは JavaScript クラスであり、`AbstractDataAction` および `AbstractMessageAction` クラスを継承して作成することが推奨されます。
 
 ```jsx
 export default class MyDataAction extends AbstractDataAction {}
@@ -67,13 +67,13 @@ export default class MyDataAction extends AbstractDataAction {}
 export default class MyMessageAction extends AbstractMessageAction {}
 ```
 
-Jimu の拡張機能は JavaScript クラスとして実装されますが、その種類によって異なるインターフェイスを持ちます。それぞれの機能に対応したインターフェイスを実装することが推奨されます。
+Jimu の拡張機能は JavaScript クラスとして実装されますが、その種類によって異なるインターフェイスを持ちます。各拡張機能に対応するインターフェイスを実装することが推奨されます。
 ```javascript
 export default class MyExtension implements extensionSpec.SomeExtensionInterface {}
 ```
 
 ### 構成駆動型 (Configuration-driven)
-Jimu アプリケーションは構成駆動型であるため、実行時にカスタマイズできます。以下はウィジェットの構成ファイルの例です：
+Jimu アプリケーションは構成駆動型であり、構成情報に基づいて実行時の動作をカスタマイズできます。以下はウィジェットの構成ファイルの例です：
 ```json
 {
   "widgets": {
@@ -112,7 +112,7 @@ Jimu は、開発ニーズに応じてパッケージとして構成されてい
 | Basic | `DatePicker`、`ColorPicker` などの特定機能に特化したコンポーネント |
 | Advanced | `ExpressionBuilder`、`DataSourceSelector` など Experience Builder 特有の複雑なコンポーネント |
 
-UI コンポーネントを作成する推奨方法はスタイル付きコンポーネントを使用することです。詳細は `jimu-ui` パッケージのドキュメントに記載されています。
+UI コンポーネントの作成には、スタイル付きコンポーネントを使用することが推奨されます。詳細は `jimu-ui` パッケージのドキュメントに記載されています。
 
 以下は UI コンポーネントの使用例です：
 ```jsx
@@ -145,7 +145,7 @@ export default function MyWidget() {
 ### jimu-arcgis
 [`jimu-arcgis`](https://developers.arcgis.com/experience-builder/api-reference/jimu-arcgis/) パッケージには、[ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/) を扱うためのコンポーネント、インターフェイス、クラス、プロパティ、メソッドが含まれています。
 
-`jimu-arcgis` パッケージに含まれるクラスとコンポーネントは以下の通りです。
+`jimu-arcgis` パッケージに含まれる主なクラスとコンポーネントは以下の通りです。
 
 | コンポーネント | 説明 |
 |----|----|
@@ -171,7 +171,7 @@ import { JimuMapViewComponent } from 'jimu-arcgis';
 ```
 
 ### jimu-for-builder
-[`jimu-for-builder`](https://developers.arcgis.com/experience-builder/api-reference/jimu-for-builder/) パッケージは、ウィジェット設定ページの開発をサポートするために設計されています。設定ページは、エクスペリエンスの作成者がウィジェットを設定する、ビルダー内の領域です。
+[`jimu-for-builder`](https://developers.arcgis.com/experience-builder/api-reference/jimu-for-builder/) パッケージは、ウィジェット設定ページの開発をサポートするために設計されています。設定ページは、エクスペリエンスの作成者がウィジェットの構成情報を追加するための、ビルダー内の領域です。
 
 このパッケージの主なコンポーネントは、`builderAppSync`、`appBuilderSync`、`WidgetSettingManager` です。このパッケージは Redux ストアを拡張し、`appStateInBuilder` や `builder` などのビルダー状態を追加します。
 
@@ -199,7 +199,7 @@ import { JimuMapViewComponent } from 'jimu-arcgis';
 - レイアウト ツリー操作のためのユーティリティーである `searchUtils`。
 
 ### jimu-data-sources
-`jimu-data-sources` パッケージによって、データ ソースを実装することができます。ただし、ほとんどの場合、このパッケージを直接使用するのではなく、`jimu-core` からエクスポートされる `DataSourceComponent` を使用することが推奨されます。
+`jimu-data-sources` パッケージは、データ ソースの実装を提供します。ただし、ほとんどの場合、このパッケージを直接使用するのではなく、`jimu-core` からエクスポートされる `DataSourceComponent` を使用することが推奨されます。
 
 ### jimu-for-test
 [`jimu-for-test`](https://developers.arcgis.com/experience-builder/api-reference/jimu-for-test/) パッケージは、テスト用のユーティリティーを提供します。ユーティリティー関数には、`wrapWidget`、`withThemeRender`、`withIntlRender`、`withStoreRender`、`mockService`、`mockItem`、`initGlobal`、`getInitState`、`widgetRender` があります。

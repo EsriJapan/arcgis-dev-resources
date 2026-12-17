@@ -7,20 +7,20 @@ aliases = ["/experience/install-guide/"]
 
 [ArcGIS Experience Builder](https://www.esrij.com/products/arcgis-experience-builder/) は、モダンな Web アプリ構築のための新しいビルダーで、コードを記述することなく Web アプリケーションを作成することができます。豊富なウィジェット セットから必要なツールを選択したり、独自のテンプレートをデザインしたり、2D コンテンツや 3D コンテンツを操作したりすることができます。[Developer Edition (開発者向けエディション)](https://developers.arcgis.com/experience-builder/)は、これらの機能に加え、ウィジェットやテーマを独自に開発するなどのアプリをカスタマイズするためのフレームワークを提供します。また、作成したアプリケーションをダウンロードして、Web サーバーなどの独自のサーバーにホストすることが可能です。
 
-ArcGIS Experience Builder (Developer Edition) で使用されている技術は、ArcGIS Maps SDK for JavaScript に加えて、React + Redux といったフレームワークや Bootstrap 4 などのコンポーネント ライブラリー等を使用しています。開発に必要な情報は ArcGIS Experience Builder (Developer Edition) の[コア コンセプト (Core concepts)](../core-concepts) を参照してください。
+ArcGIS Experience Builder (Developer Edition) で使用されている技術は、ArcGIS Maps SDK for JavaScript に加えて、React + Redux といったフレームワークを使用しています。開発に必要な情報は ArcGIS Experience Builder (Developer Edition) の[コア コンセプト (Core concepts)](../core-concepts) を参照してください。
 
 ## インストール
 
-ArcGIS Experience Builder (Developer Edition) は、ArcGIS Online および ArcGIS Enterprise 10.6 以降をサポートしています。
-<br/>Experience Builder (Developer Edition) は server と client の 2 つのサービスを使用しています。
+ArcGIS Experience Builder (Developer Edition) は、ArcGIS Online および ArcGIS Enterprise 10.6 以降をサポートしています。  
+Experience Builder (Developer Edition) は server と client の 2 つのサービスを使用しています。
 
 * server サービス
     * Experience Builder (Developer Edition) の本体を起動します。
 * client サービス
     * 独自のウィジェットやテーマを開発するためには client サービスを使用する必要があります。通常、server サービスを起動することで、Experience Builder (Developer Edition) を動作させることはできますが、開発したウィジェットなどを配置したり、デバッグするには、client サービスを起動しておく必要があります。
 
-両方のサービスを実行しておくことで、Experience Builder での更新を自動的に反映することができます。
-<br/>ここでは、Experience Builder (Developer Edition) の [server](#server-インストール) と [client](#client-インストール) のインストール手順について説明します。また、インターネットに接続していない環境で Experience Builder をインストールする必要がある場合は、[オフライン](#オフライン-インストール)でのインストール手順を参照してください。
+両方のサービスを実行しておくことで、Experience Builder での更新を自動的に反映することができます。  
+ここでは、Experience Builder (Developer Edition) の [server](#server-インストール) と [client](#client-インストール) のインストール手順について説明します。また、インターネットに接続していない環境で Experience Builder をインストールする必要がある場合は、[オフライン](#オフライン-インストール)でのインストール手順を参照してください。
 
 
 ## 1. クライアント ID の作成

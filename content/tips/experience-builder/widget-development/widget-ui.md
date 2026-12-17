@@ -8,7 +8,7 @@ aliases = ["/widget-ui/"]
 出典：ArcGIS Experience Builder - Guide - [Create UI for widget](https://developers.arcgis.com/experience-builder/guide/widget-ui/)
 
 
-ArcGIS Experience Builder 用のカスタム ウィジェットを開発する際には、魅力的で機能的なユーザー インターフェース（UI）を作成することが不可欠です。このトピックでは、JSX、Web コンポーネント、およびさまざまなスタイリング手法を使用して、ウィジェットの UI を構築する手順を説明します。
+ArcGIS Experience Builder 用のカスタム ウィジェットを開発する際には、魅力的で機能的なユーザー インターフェイス (UI) を作成することが不可欠です。このトピックでは、JSX、Web コンポーネント、およびさまざまなスタイリング手法を使用して、ウィジェットの UI を構築する手順を説明します。
 
 ## JSX の記述
 ArcGIS Experience Builder のウィジェットは [React](https://reactjs.org/) コンポーネントです。UI は [JSX](https://reactjs.org/docs/introducing-jsx.html) を使って宣言します。JSX は、JavaScript に埋め込まれた HTML に似たマークアップを用いてコンポーネント ツリーを表現できる構文拡張です。JSX は React 要素の生成にコンパイルされ、式、props、コンポジション、条件付きレンダリングをサポートします。
@@ -78,10 +78,10 @@ Storybook サイト（[`https://developers.arcgis.com/experience-builder/storybo
 
 詳細は Experience Builder の [Storybook](https://developers.arcgis.com/experience-builder/guide/storybook) を参照してください。
 
-Jimu UI は Experience Builder の公式 UI ライブラリーであり、このライブラリーのコンポーネントを考慮して UI 開発を利用することを強くお勧めします。その理由は以下の通りです。
+Jimu UI は Experience Builder の公式 UI ライブラリーです。UI の開発では、このライブラリーが提供するコンポーネントを積極的に活用することを強くお勧めします。その理由は以下の通りです。
 
-- UI/UX の一貫性：ウィジェットの全体的な外観と操作感、それを使って作成されたアプリは、一貫したパターンに従います。
-- テーマ性：コンポーネントのスタイルは設定可能でテーマ性があるため、さまざまなテーマに対応したウィジェットを簡単に作ることができます。
+- UI/UX の一貫性：ウィジェットと、それらを使用して作成されたアプリの外観や操作感に一貫性を持たせることができます。
+- テーマ性：コンポーネントのスタイルは設定やテーマに応じた変更が可能なため、さまざまなテーマに対応するウィジェットを簡単に作成できます。
 - Experience Builder および ArcGIS とよりスムーズに連携できます。
 
 
@@ -95,7 +95,7 @@ import { DatePicker } from 'jimu-ui/date-picker'; // 高度
 
 
 ### コード 例
-ここでは、"primary" スタイルの `Button` コンポーネントとスター アイコンをウィジェットに追加しています。
+ここでは、"primary" スタイルの `Button` コンポーネントに星形のアイコンを追加し、ウィジェットに配置します。
 
 ```jsx
 // widget.tsx 内:
@@ -129,7 +129,7 @@ const Widget = () => {
 
 {{< callout >}}
 
-- Paper コンポーネントはデフォルトで角が丸くなっています。`shape="none"` を設定するとその角が取り除かれ、ウィジェットの角のスタイルがレイアウトのデザインに追従するようになります。
+- Paper コンポーネントはデフォルトで角が丸くなっています。`shape="none"` を設定すると角の丸みがなくなり、ウィジェットの角のスタイルがレイアウトのデザインに追従するようになります。
 - Paper 上に直接表示されるテキストについては、Paper から継承されるためテキスト カラーを指定する必要はありません。
 
 {{< /callout >}}
@@ -173,16 +173,16 @@ Experience Builder にはウィジェットをスタイリングするいくつ�
 
 ### CSS-in-JS (推奨)
 
-CSS-in-JS とは、ベンダー プレフィックス、スコープ付き CSS、JS ロジック、テーマ機能など、CSS では解決できない問題に対処するために JavaScript で CSS を書く方法のことを指します。
+CSS-in-JS とは、ベンダー プレフィックス、CSS のスコープ管理、JavaScript のロジックとの連携、テーマへの対応など、従来の CSS だけでは対応が難しい課題を解決するために、JavaScript 内で CSS を記述する手法です。
 
 Styled Components や Emotion など、よく知られている CSS-in-JS のライブラリがたくさんあります。Experience Builder では、スタイリングとテーマ設定を目的としたフレームワークとして [Emotion](https://emotion.sh/docs/introduction) を使用しています。
 
 Emotion には 2 つのスタイリング パターンがあります。
 
 ### 1. [css prop](https://emotion.sh/docs/css-prop)
-Emotion の `css` prop を使うと、React の style prop に比べて、より自然で親しみやすい方法で CSS スタイルを書くことができます。CSS スタイルは **template literals** で書くことができるので、CSS の中に JS ロジックを書くことができます。
+Emotion の `css` prop を使うと、React の style prop に比べて、より直感的で記述しやすい方法で CSS スタイルを書くことができます。CSS スタイルは **template literals** で書くことができるので、CSS の中に JS ロジックを書くことができます。
 
-例えば、以下のサンプルの Counter ウィジェットは、カウント値が 2 以上になるとテキストの色が赤から緑に変わります。
+例えば、以下の Counter ウィジェットのサンプルでは、カウント値が 2 より大きくなると、テキストの色が赤から緑に変わります。
 
 ```jsx
 // widget.tsx:
@@ -274,13 +274,13 @@ Output 例:
 
 
 ### CSS ユーティリティー クラス
-Jimu UI は、UI 要素に素早くスタイルを適用するための同様の [CSS ユーティリティー クラス](https://developers.arcgis.com/experience-builder/storybook/?path=/docs/theme-theme-references-css-utility-classes--docs)を提供しています。
+Jimu UI は、UI 要素にスタイルをすばやく適用できる [CSS ユーティリティー クラス](https://developers.arcgis.com/experience-builder/storybook/?path=/docs/theme-theme-references-css-utility-classes--docs)を提供しています。
 
 
 ### クイック サンプル
 ここでは、`w-100`、`p-3`、`bg-paper`、`text-paper`、`border` を追加して、要素に以下のスタイルを適用します。
 
-* 親要素の幅を 100% を取得
+* 親要素の幅に対して 100% の幅を設定
 * 12px のパディングを設定
 * テーマの paper カラーを背景色として使用
 * テーマの paper テキスト カラーを文字色として使用
@@ -360,11 +360,11 @@ Output 例:
 
 
 ## テーマを使った作業
-この設定は、ウィジェットをアプリケーション全体のデザインと一貫性のあるものにしたい場合や、テーマ変更時に自動的にデザインを更新したい場合に必要です。
+ウィジェットの外観をアプリケーション全体と統一し、テーマが変更された際に外観や操作感も自動的に更新されるようにするには、テーマを使用する必要があります。
 
 
 ### ウィジェットの props からテーマ変数にアクセス
-Experience Builder フレームワークでは、テーマ変数が JSON オブジェクトとして提供され、ウィジェットにプロパティとして挿入します。これにより、色、タイポグラフィー、シャドウなど、すべてのテーマ変数にアクセスできます。
+Experience Builder フレームワークは、テーマ変数を JSON オブジェクトとして提供し、ウィジェットのプロパティとして渡します。これにより、色、タイポグラフィー、シャドウなど、すべてのテーマ変数にアクセスできます。
 
 ウィジェット内で `props.theme` を使用することでテーマ変数にアクセスでき、CSS 宣言内でそれらを参照できます。例えば、以下のように使用します。
 
@@ -412,7 +412,7 @@ Output 例:
 
 
 ### コンポーネント内でのテーマ変数へのアクセス
-ウィジェット内でより複雑な UI を構築する場合は、テーマを使用するコンポーネントにさらに分割することができます。
+ウィジェット内で複雑な UI を構築する場合は、UI をテーマに対応した複数のコンポーネントに分割できます。
 
 
 ### スタイル付きコンポーネント（styled component）を使ってテーマ変数にアクセスする方法（推奨）
@@ -520,7 +520,7 @@ export default function Widget(props: AllWidgetProps<{}>) {
 
 
 ## ArcGIS Maps SDK コンポーネント
-Jimu テーマと Calcite テーマの間のテーマ トークンのマッピングはフレームワークによって処理されているため、Calcite コンポーネントのスタイルを気にする必要はありません。ただし、Calcite コンポーネントや Jimu コンポーネントを使用しなかった際（例えば、ArcGIS Maps SDK の Web コンポーネントを使用する場合）、そのコンポーネントのスタイルがテーマに合わない場合は、ウィジェット内でトークンを上書きする必要があるかもしれません。
+Jimu テーマと Calcite テーマの間のテーマ トークンのマッピングは、フレームワークによって処理されます。そのため、Calcite コンポーネントのスタイルを個別に調整する必要はありません。ただし、Calcite コンポーネントや Jimu コンポーネントを使用しなかった際（例えば、ArcGIS Maps SDK の Web コンポーネントを使用する場合）、そのコンポーネントのスタイルがテーマに合わない場合は、ウィジェット内でトークンを上書きする必要があるかもしれません。
 
 {{< callout type="info" >}}
 
