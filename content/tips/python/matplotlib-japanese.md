@@ -5,20 +5,19 @@ weight = 7
 aliases = ["/python/matplotlib-japanese/"]
 +++
 
-ArcGIS API for Python では様々な オープンソース ライブラリを活用していますが、グラフを描画する際は主に matplotlib が使用されています。<br>
-matplotlib をデフォルトのまま使用すると日本語のテキストは文字化けしてしまいますが、フォント設定を変更することで表示させることが可能です。
+ArcGIS Pro や ArcGIS API for Python を利用する Python 環境では、データの可視化に Matplotlib を使用できます。本記事では、Matplotlib でグラフのタイトルや軸ラベルなどに日本語を表示するためのフォント設定を説明します。
 
 ### 対応環境
 ここでは、次の環境を用いた場合の設定方法を説明します。
 
-* ArcGIS Pro 2.5
-* ArcGIS API for Python 1.7.0
-* matplotlib 3.1.1
+* ArcGIS Pro 3.8
+* ArcGIS API for Python 2.4.4
+* matplotlib 3.10.9
 
-日本語フォントの多くは ttc ファイルで提供されていますが、以前の matplotlib は ttc ファイルに対応していませんでした。matplotlib 3.1.0 から ttc ファイルに対応するようになったため、フォントを追加でインストールすることなく日本語を表示させることができるようになっています。それ以前のバージョンをご利用されている場合は以下をご検討ください。
+日本語を表示するには、日本語のグリフを含むフォントが利用環境に必要です。本記事では、Windows にインストールされている日本語フォントを Matplotlib から指定する方法を説明します。利用できるフォントは、OS や環境によって異なります。
 
 1. ArcGIS Pro のアップグレード
-    * ArcGIS Pro 2.5 では、デフォルトで作成されている arcgispro-py3 という名前の環境に、ArcGIS API for Python 1.7.0 及び matplotlib 3.1.1 がインストールされています。
+    * ArcGIS Pro 3.8 では、デフォルトで作成されている arcgispro-py3 という名前の環境に、ArcGIS API for Python 2.4.4 及び matplotlib 3.10.9 がインストールされています。
 1. ArcGIS API for Python をアップグレード
     * Anaconda を利用して環境構築している場合、ArcGIS API for Python を最新バージョンにアップグレードすることで、依存パッケージである matplotlib も併せてアップグレードされます。
 
@@ -59,7 +58,7 @@ import matplotlib as mpl
 mpl.matplotlib_fname()
 ```
 
-##### matplotlibrc を C:\Users\\<ユーザー名>\\.matplotlib にコピー & ペーストで配置
+##### matplotlibrc を .matplotlib にコピー & ペーストで配置
 matplotlibrc が格納されているパスへ移動しファイルをコピーしたら、以下のディレクトリにペーストします。
 
 * `C:\Users\<ユーザー名>\.matplotlib`
@@ -73,28 +72,20 @@ conda を使用して複数の環境を作成・利用している場合、そ�
 
 ##### matplotlibrc の内容を修正
 ペーストした matplotlibrc のフォント設定部分を書き換えます。<br>
-matplotlibrc は非常に長いファイルですが、160 行目あたりからフォント設定のセクションが始まります。
+以下の図のような #### FONT から始まるフォント設定のセクションが始まります。
 
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/matplotlib-japanese/font-section.png" width="500px">
 </div>
 
-198 行目にフォント ファミリー、210 行目に sans-serif のフォント設定の箇所があります。<br>
+そこから下へスクロールすると font.family と font.sans-self に関する記述があります。
 フォント ファミリーはデフォルトが sans-serif なので、ここではデフォルト設定のままにしておきます。<br>
-210 行目のフォント設定の行で、`#` を削除し、`:` の後に日本語のフォントを追加しましょう。<br>
+フォント設定の行で、`#` を削除し、`:` の後に日本語のフォントを追加しましょう。<br>
 ここでは `Meiryo` に設定します。設定後の画面は以下のようになります。
 
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/matplotlib-japanese/font-setting.png" width="1100px">
 </div>
-
-##### キャッシュの再構築
-以上で設定は終了ですが、うまく反映されない場合があるので、念のため以下のコードを実行してキャッシュを再構築します。
-
-```python
-import matplotlib.font_manager
-matplotlib.font_manager._rebuild()
-```
 
 設定が完了したらしたら以下のサンプルコードを実行してみましょう。
 
@@ -129,7 +120,6 @@ plt.show()
 </div>
 
 ### 参考
-* [matplotlibで日本語 - Qiita](https://qiita.com/yniji/items/3fac25c2ffa316990d0c)
 * matplotlib 公式ドキュメント
-    * [Configuring the font family](https://matplotlib.org/gallery/api/font_family_rc_sgskip.html)
+    * [Configuring the font family](https://matplotlib.org/stable/gallery/text_labels_and_annotations/font_family_rc.html)
     * [The matplotlibrc file](https://matplotlib.org/tutorials/introductory/customizing.html#the-matplotlibrc-file)

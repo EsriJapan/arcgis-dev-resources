@@ -5,69 +5,55 @@ weight = 5
 aliases = ["/python/python-api-jnlabsetup/"]
 +++
 
-JupyterLab は、コード、データ、そして Jupyter Notebook のファイル形式（*.ipynb）を扱う最新の対話型開発環境（IDE）です。Jupyter Notebook 同様、オープンソースとして公開されています。  
-ArcGIS API for Python（以下、Python API ）のバージョン 1.5.0 以降で対応しています。バージョン 2.4.0 以降は [Jupyter Lab 4.0](https://blog.jupyter.org/jupyterlab-4-0-is-here-388d05e03442) に対応しています。
+[JupyterLab](https://jupyterlab.readthedocs.io/en/stable/) は、Jupyter Notebook、テキスト エディター、ターミナル、ファイル ブラウザーなどを 1 つの画面で利用できる、Web ベースの対話型の開発・ノートブック作成環境です。コード、説明文、データ、グラフなどを組み合わせて、対話的に処理を実行できます。
+ArcGIS API for Python（以下、Python API ）のバージョン 2.4.0 以降は [Jupyter Lab 4.0](https://blog.jupyter.org/jupyterlab-4-0-is-here-388d05e03442) に対応しています。
 
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/jupyter-lab/jlab_workflow.gif" width="800px">
 <p>JupyterLab で GIS データとグラフの操作</p>
 </div>
 
-JupyterLab は、より柔軟で強力なユーザー体験を実現するために Jupyter Notebook の主要コンポーネント (ノートブック、ターミナル、テキスト エディター、ファイル ブラウザー、ipywidgets など) をベースに構築されています。JupyterLab の詳細は [JupyterLab のドキュメント](https://jupyterlab.readthedocs.io/en/stable/)や [GitHub](https://github.com/jupyterlab/jupyterlab) をご参照ください。
+JupyterLab では、ノートブック、テキスト エディター、ターミナル、ファイル ブラウザーなどを統合された 1 つのインターフェイスで利用できます。また、複数のドキュメントやツールをタブや分割されたパネルに配置できます。JupyterLab の詳細は [JupyterLab のドキュメント](https://jupyterlab.readthedocs.io/en/stable/)や [GitHub](https://github.com/jupyterlab/jupyterlab) をご参照ください。
 
 ## JupyterLab をはじめる
 
 Python API を JupyterLab で使用するためには、いくつかインストールなどの設定が必要です。
 
 ### インストール
+JupyterLab を使用するには、JupyterLab を Python 環境にインストールします。
+condaを使用する場合は、[JupyterLab 公式ドキュメント](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html)で案内されている次のコマンドでインストールできます。
 
-* バージョン 1.5.0 以上の Python API をインストールするか、既存の環境を 1.5.0 以上にアップデートする
-ターゲットの仮想環境がある場合は、アクティベート（`activate`）してから行います。Python API のインストールまたはアップデートの方法は[インストールガイド](http://esrijapan.github.io/arcgis-dev-resources/python/python-api-install/)をご覧ください。
+```
+conda install -c conda-forge jupyterlab
+```
+pip を使用する場合は、次のコマンドでインストールできます。
 
-* 次の 2 つのコマンドを実行します</br>
-    * `jupyter labextension install @jupyter-widgets/jupyterlab-manager`
-    * `jupyter labextension install arcgis-map-ipywidget@バージョン番号`
+```
+pip install jupyterlab
+```
 
-{{< callout >}}
+ArcGIS API for Python を利用する場合は、使用する Python 環境に ArcGIS API for Python もインストールします。
+ArcGIS API for Python のインストールまたはアップデートの方法は[インストールガイド](http://esrijapan.github.io/arcgis-dev-resources/python/python-api-install/)をご覧ください。
 
-2 つ目のコマンドの最後にある「バージョン番号」部分は、使用する Python API のバージョンに合わせて変更してください (例：1.6.1)。<br>
-エラー等で正常に完了できない場合は、お使いの端末または現在の環境に `npm` および `nodejs` をインストールする必要があります。インストールの詳細は [npm のウェブサイト](https://www.npmjs.com/get-npm)、または [node.js のウェブサイト](https://nodejs.org/en/)を参照してください。
-
-{{< /callout >}}
-
-<!-- 1. 以上の設定が完了したら、コマンドを実行したままの Python コマンドプロンプトや Anaconda プロンプトから、次のコマンドで JupyterLab をビルドします。
-
-`jupyter lab build`
-
-ArcGIS Online の背景地図を表示するなどの部分は、JupyterLab のエクステンション機能として動作しています。正常にエクステンションのインストールが完了すると、次のコマンドでその内容を確認できます。
-
-`jupyter labextension list`
-
-```text
-Known labextensions:
-app dir: D:\<your own path>\anaconda3\share\jupyter\lab
-@jupyter-widgets/jupyterlab-manager v0.38.1 enabled  ok
-arcgis-map-ipywidget v1.5.1 enabled  ok
-``` -->
 
 * 以上の設定が完了したら、次のコマンドで JupyterLab を起動します。
     * `jupyter lab`
 
 任意のディレクトリをルート ディレクトリとして起動したい場合は、`cd` コマンドでディレクトリを移動してから起動コマンドを実行します。
 
-### ファイルエクスプローラー
+### ファイル ブラウザー
 
-JupyterLab は、従来の Jupyter Notebook のように、既存のノートブックを開いたり、新しいノートブックを作成したり、コンテンツを整理するためのファイルエクスプローラを備えています。 JupyterLab のファイルエクスプローラは、メインビューの左側のウィンドウです。
+JupyterLab のファイル ブラウザーは、画面左側のサイドバーにあります。ファイル ブラウザーでは、ファイルやフォルダーの作成、名前の変更、削除、ダウンロードなどの操作ができます。ファイルをダブル クリックすると、メイン作業領域のタブで開くことができます。
 
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/jupyter-lab/jlab_file_explorer.gif" width="800px">
 </div>
 
-JupyterLab も Jupyter Notebook と同様に、ノートブック形式（*.ipynb）で動作しコードや結果を保存できます。この 2 つのツールの違いは、主にユーザーインターフェースといくつかの外部エクステンションが追加された点です。
+JupyterLab と Jupyter Notebook は、どちらも同じノートブック形式（.ipynb）を使用できます。JupyterLab では、ノートブックに加えて、テキスト エディターやターミナルなどを同じ作業領域で利用し、複数のドキュメントやツールをタブや分割パネルで配置できます。
 
-### ウィンドウとタブを使用する
+### タブと分割パネルを使用する
 
-JupyterLab には、Jupyter Notebook とは違って、「ウィンドウ」と「タブ」という概念があります。 これにより、ノートブックを重ねたり、横に並べたり、タブで整理したりすることができます。これらの操作は、以下のように「タブ」をクリックしてドラッグするだけで可能です。
+JupyterLab のメイン作業領域では、ノートブックやテキスト ファイル、ターミナルなどをタブで開くことができます。タブをドラッグすると作業領域を分割し、複数のドキュメントやツールを横や縦に並べて表示できます。
 
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/jupyter-lab/jlab_navigate_windows.gif" width="800px">
@@ -90,14 +76,14 @@ JupyterLab には他にも様々なセルの操作ができるので、いろい
 
 ## マップ ウィジェットとの連携
 
-バージョン 1.5.0 以上の Python API では、2D 回転、3D モード、3D レンダラーのサポートなどマップ ウィジェットの機能が多数追加されています。これらの機能の詳細については、ガイド ページの [Advanced Map Widget Usage](https://developers.arcgis.com/python/latest/guide/advanced-map-widget-usage/) で紹介しています。
+ArcGIS API for Python のマップ ウィジェットを使用すると、JupyterLab のノートブック上に操作可能な 2D マップや 3D シーンを表示できます。ArcGIS API for Python 2.4.0 では、JupyterLab 4 および Notebook 7 のアーキテクチャに対応するため、マップ関連の機能が arcgis.map モジュールの Map クラスと Scene クラスに再構成されました。
 <!--
 <div align="center">
 <img src="https://apps.esrij.com/arcgis-dev/guide/img/pythonAPI/jupyter-lab/jlab_widget_1.gif" width="600px">
 </div>
 -->
 
-Python API の `Map` クラスのデフォルトの表示動作は、Jupyter Notebook と同じで、ウィジェットはセルの出力にマップが表示されます。
+ArcGIS API for Python の [`Map` クラス](https://developers.arcgis.com/python/latest/api-reference/arcgis.map.toc.html)のデフォルトの表示動作は、Jupyter Notebook と同じで、ウィジェットはセルの出力にマップが表示されます。
 
 <!-- 2.4.0 で削除されたため非表示に -->
 <!--
