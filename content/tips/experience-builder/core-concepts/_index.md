@@ -16,7 +16,7 @@ ArcGIS Experience Builder Developer Edition は、開発者がノー コード/�
 [Jimu](https://developers.arcgis.com/experience-builder/guide/core-concepts/jimu/) は、ArcGIS Experience Builder の拡張フレームワークであり、開発者がカスタム ウィジェット、テーマ、およびアクションを作成できるようにするものです。Jimu は、Experience Builder アプリケーションの機能を拡張するための一連の API とツールを提供します。
 
 Jimu フレームワークは、以下を含むいくつかの技術の上に構築されています。
-- [ArcGIS Maps SDK for JavaScript 4.x](https://developers.arcgis.com/javascript/latest/) は、地図と地理空間データを統合します。
+- [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) は、地図と地理空間データを統合します。
 - ユーザー インターフェイスの構築とアプリケーションの状態管理のための [React](https://react.dev/) と [Redux](https://react-redux.js.org/) フレームワーク
 - ユーザー インターフェイス コンポーネントの [Emotion](https://emotion.sh/docs/introduction)
 - Web 標準に準拠した [HTML5](https://developer.mozilla.org/ja/docs/Glossary/HTML5) と [CSS3](https://developer.mozilla.org/ja/docs/Web/CSS)
