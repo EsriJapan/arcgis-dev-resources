@@ -27,3 +27,8 @@ ArcGIS Location Platform の[チュートリアル](https://developers.arcgis.co
 
 - [ベースマップ](basemaps)  
 マッピングAPI＆ロケーション サービス内のベースマップについて紹介します。
+
+
+
+- [Esri とデータの帰属表示](Esri-and-data-attribution)  
+ArcGIS SDK、API、サービス、およびコンテンツを使用する際は、Esri およびデータ提供元への適切な帰属表示が必要です。
