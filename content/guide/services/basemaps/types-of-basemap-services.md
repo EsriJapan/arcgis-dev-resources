@@ -1,6 +1,6 @@
 +++
 title = "ベースマップ サービスの種類"
-Weight=5
+Weight=1
 aliases = ["/type-of-basemap-services/"]
 +++
 出典：Mapping APIs and location services - [types of basemaps](https://developers.arcgis.com/documentation/mapping-and-location-services/mapping/basemaps/types-of-basemap-services/
