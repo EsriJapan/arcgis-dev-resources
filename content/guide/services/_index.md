@@ -30,5 +30,5 @@ ArcGIS Location Platform の[チュートリアル](https://developers.arcgis.co
 
 
 
-- [Esri とデータの帰属表示](Esri-and-data-attribution)  
+- [Esri とデータの帰属表示](attribution)
 ArcGIS SDK、API、サービス、およびコンテンツを使用する際は、Esri およびデータ提供元への適切な帰属表示が必要です。
